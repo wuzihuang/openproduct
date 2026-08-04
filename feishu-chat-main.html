@@ -8,21 +8,25 @@
 /* Product 蓝 + 玻璃 / soft elev 表面语言 · 无进度 · harness → 终端 */
 :root {
   --bg: #ffffff;
-  --surface: #f7f8fa;
-  --surface-warm: #e6f4ff;
-  --fg: #111111;
-  --fg-2: #4b5563;
-  --muted: #6b7280;
-  --meta: #1677ff;
-  --border: #d9dee7;
-  --border-soft: #eef0f4;
-  --accent: #1677ff;
+  --surface: #f8f9fb;
+  --surface-warm: #f2f4f7;
+  --fg: #1f2329;
+  --fg-2: #51565d;
+  --muted: #8f959e;
+  --meta: #51565d;
+  --border: #dee0e3;
+  --border-soft: #eff0f1;
+  --accent: #3370ff;
   --accent-on: #ffffff;
+  --ink: #1f2329;
+  --clay: #f54a45;
+  --amber: #ff8800;
+  --olive: #34c724;
   --accent-hover: color-mix(in oklab, var(--accent), black 8%);
   --accent-active: color-mix(in oklab, var(--accent), black 14%);
-  --success: #22a06b;
-  --warn: #faad14;
-  --danger: #cf1322;
+  --success: #34c724;
+  --warn: #ff8800;
+  --danger: #f54a45;
   --font-display: "Inter", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "SF Mono", ui-monospace, Menlo, monospace;
@@ -41,29 +45,19 @@
   --space-5: 20px;
   --space-6: 24px;
   --space-8: 32px;
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
   --radius-pill: 9999px;
   --elev-flat: none;
   --elev-ring: 0 0 0 1px rgba(217, 222, 231, 0.55);
-  --elev-soft:
-    8px 8px 20px rgba(17, 17, 17, 0.06),
-    -6px -6px 16px rgba(255, 255, 255, 0.95);
-  --elev-soft-sm:
-    4px 4px 10px rgba(17, 17, 17, 0.05),
-    -3px -3px 8px rgba(255, 255, 255, 0.9);
-  --elev-raised:
-    14px 14px 36px rgba(17, 17, 17, 0.08),
-    -10px -10px 28px rgba(255, 255, 255, 0.95);
-  --elev-inset:
-    inset 3px 3px 8px rgba(17, 17, 17, 0.05),
-    inset -2px -2px 6px rgba(255, 255, 255, 0.9);
-  --elev-inset-sm:
-    inset 2px 2px 5px rgba(17, 17, 17, 0.04),
-    inset -1px -1px 4px rgba(255, 255, 255, 0.85);
-  --focus-ring: 0 0 0 3px color-mix(in oklab, var(--accent), transparent 75%);
+  --elev-soft: 0 1px 2px rgba(24, 24, 27, 0.04);
+  --elev-soft-sm: 0 1px 2px rgba(24, 24, 27, 0.03);
+  --elev-raised: 0 8px 24px rgba(24, 24, 27, 0.08);
+  --elev-inset: none;
+  --elev-inset-sm: none;
+  --focus-ring: 0 0 0 3px rgba(51, 112, 255, 0.18);
   --motion-fast: 140ms;
   --motion-base: 220ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
@@ -73,10 +67,10 @@
   --header-h: 60px;
   --harness-w: 400px;
   --workspace-min: 320px;
-  --term-bg: #0f172a;
+  --term-bg: #1f2329;
   --term-fg: #e2e8f0;
   --term-muted: #94a3b8;
-  --canvas: #eef0f4;
+  --canvas: #ffffff;
   --glass: rgba(255, 255, 255, 0.72);
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -84,10 +78,7 @@ html, body {
   margin: 0; height: 100%;
   font-family: var(--font-body); font-size: var(--text-sm);
   color: var(--fg);
-  background:
-    radial-gradient(1200px 600px at 12% 8%, #f8fafc 0%, transparent 55%),
-    radial-gradient(900px 500px at 88% 92%, #e8eef8 0%, transparent 50%),
-    linear-gradient(165deg, #f3f4f7 0%, var(--canvas) 45%, #e8eaef 100%);
+  background: var(--bg);
   -webkit-font-smoothing: antialiased;
 }
 button, input, textarea { font: inherit; color: inherit; }
@@ -98,18 +89,15 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 
 /* ── Shell ── */
 .app-shell {
-  height: 100%; display: grid; place-items: center;
-  padding: 28px;
+  height: 100%; display: grid; place-items: stretch;
+  padding: 0;
 }
 .app-window {
-  width: min(1400px, 100%); height: min(900px, 100%);
+  position: relative;
+  width: 100%; height: 100%;
   display: flex; flex-direction: column;
-  background: linear-gradient(180deg, #fbfcfd 0%, var(--surface) 100%);
-  border-radius: 32px; overflow: hidden;
-  box-shadow:
-    0 40px 80px rgba(17, 17, 17, 0.10),
-    0 0 0 1px rgba(255, 255, 255, 0.65),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  background: var(--bg);
+  border-radius: 0; overflow: hidden;
 }
 .titlebar {
   height: var(--titlebar-h); display: flex; align-items: center; gap: var(--space-3);
@@ -132,70 +120,57 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .app-body {
   flex: 1; min-height: 0; display: grid;
   grid-template-columns: var(--rail-w) var(--list-w) 1fr;
-  padding: 0 12px 14px 12px; gap: 10px;
+  padding: 0; gap: 0;
+  border-top: 1px solid var(--border-soft);
 }
 
 /* ── Soft icon button ── */
 .icon-btn {
-  width: 36px; height: 36px; border-radius: 50%;
+  width: 32px; height: 32px; border-radius: 8px;
   display: grid; place-items: center; color: var(--fg-2);
-  background: var(--bg);
-  box-shadow: var(--elev-soft-sm);
-  transition: box-shadow var(--motion-fast), color var(--motion-fast), transform var(--motion-fast);
+  background: transparent;
+  transition: background var(--motion-fast), color var(--motion-fast);
 }
-.icon-btn:hover {
-  color: var(--fg);
-  box-shadow:
-    6px 6px 14px rgba(17, 17, 17, 0.07),
-    -4px -4px 12px rgba(255, 255, 255, 1);
-}
-.icon-btn:active { box-shadow: var(--elev-inset-sm); transform: scale(0.97); }
+.icon-btn:hover { color: var(--fg); background: var(--surface-warm); }
+.icon-btn:active { background: var(--border-soft); }
 .icon-btn svg { width: 16px; height: 16px; }
 
 /* ── Rail (soft light, not dark) ── */
 .rail {
-  background: var(--glass);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--elev-soft), var(--elev-ring);
-  backdrop-filter: blur(18px);
+  background: var(--bg);
+  border-right: 1px solid var(--border-soft);
   display: flex; flex-direction: column; align-items: center;
   padding: var(--space-4) 0; gap: 6px;
 }
 .rail-logo {
-  width: 40px; height: 40px; border-radius: 14px;
-  background: linear-gradient(145deg, #3d8eff, var(--accent));
-  display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 13px;
+  width: 36px; height: 36px; border-radius: 10px;
+  background: var(--accent);
+  display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 12px;
   margin-bottom: var(--space-3);
-  box-shadow:
-    6px 8px 16px rgba(22, 119, 255, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 .rail-btn {
-  width: 44px; height: 44px; border-radius: 14px;
+  width: 40px; height: 40px; border-radius: 10px;
   display: grid; place-items: center; color: var(--muted);
   transition: all var(--motion-fast) var(--ease-standard);
 }
-.rail-btn:hover { color: var(--fg); background: var(--bg); }
+.rail-btn:hover { color: var(--fg); background: var(--surface-warm); }
 .rail-btn.is-active {
   color: var(--accent);
-  background: var(--bg);
-  box-shadow: var(--elev-soft-sm);
+  background: color-mix(in oklab, var(--accent), transparent 91%);
 }
 .rail-btn svg { width: 20px; height: 20px; }
 .rail-spacer { flex: 1; }
 .rail-avatar {
-  width: 34px; height: 34px; border-radius: 50%;
-  background: linear-gradient(145deg, #3d8eff, var(--accent));
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--ink);
   color: #fff; display: grid; place-items: center;
   font-size: 12px; font-weight: 600; margin-top: var(--space-2);
-  box-shadow: 4px 6px 12px rgba(22, 119, 255, 0.25);
 }
 
 /* ── Conversation list ── */
 .chat-list {
   background: var(--bg);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--elev-soft), var(--elev-ring);
+  border-right: 1px solid var(--border-soft);
   display: flex; flex-direction: column; min-height: 0; overflow: hidden;
 }
 /* 协同办公：折叠消息列表，只留 Agent 对话 + 协同工作区 */
@@ -220,28 +195,24 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   width: 14px; height: 14px; color: var(--muted); pointer-events: none;
 }
 .search-wrap input {
-  width: 100%; height: 38px;
-  border: none; border-radius: var(--radius-pill);
-  background: var(--surface);
-  box-shadow: var(--elev-inset);
-  padding: 0 14px 0 36px; font-size: var(--text-xs); color: var(--fg);
+  width: 100%; height: 34px;
+  border: 1px solid var(--border-soft); border-radius: 8px;
+  background: var(--bg);
+  padding: 0 14px 0 34px; font-size: var(--text-xs); color: var(--fg);
 }
 .search-wrap input::placeholder { color: var(--muted); }
-.search-wrap input:focus {
-  box-shadow: var(--elev-inset), 0 0 0 2px color-mix(in oklab, var(--accent), transparent 70%);
-}
+.search-wrap input:focus { border-color: var(--border); box-shadow: none; }
 
 /* Segmented pill tabs — reference style */
 .list-tabs {
   display: flex; margin: 0 var(--space-4) var(--space-3);
-  padding: 4px;
-  border-radius: var(--radius-pill);
-  background: var(--surface);
-  box-shadow: var(--elev-inset-sm);
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--surface-warm);
   gap: 2px;
 }
 .list-tab {
-  flex: 1; height: 32px; border-radius: var(--radius-pill);
+  flex: 1; height: 28px; border-radius: 7px;
   font-size: 12px; color: var(--muted); font-weight: 500;
   transition: all var(--motion-fast) var(--ease-standard);
 }
@@ -311,8 +282,26 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   min-width: 0; line-height: 1.35;
 }
-/* 列表内 harness：信息下方独立一行，底边与头像底平行 */
+/* 列表内 harness：CLI 名称小字标记 + 状态光点 */
 .conv-harness-line {
+  margin-top: 3px; padding-left: 4px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: nowrap;
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 500; color: var(--muted);
+  letter-spacing: 0.01em; overflow: hidden; max-width: 100%;
+}
+.conv-cli {
+  display: inline-flex; align-items: center; gap: 4px; min-width: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.conv-cli .pulse { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; background: var(--border); }
+.conv-cli.is-running .pulse { background: var(--success); animation: pulse-dot 1.4s ease-out infinite; }
+.conv-cli.is-waiting .pulse { background: var(--warn); }
+.conv-cli.is-done .pulse { background: var(--accent); }
+.conv-cli.is-idle .pulse { background: var(--border); }
+.conv-cli.is-error .pulse { background: var(--danger); }
+.conv-cli-more { flex-shrink: 0; }
+.conv-harness-line-legacy {
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -371,7 +360,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   min-width: 16px; height: 16px; padding: 0 5px; border-radius: var(--radius-pill);
   background: var(--accent); color: var(--accent-on); font-size: 10px; font-weight: 600;
   display: grid; place-items: center; font-variant-numeric: tabular-nums;
-  box-shadow: 2px 3px 8px rgba(22, 119, 255, 0.3); line-height: 1;
+  box-shadow: 2px 3px 8px color-mix(in oklab, var(--accent), transparent 70%); line-height: 1;
 }
 
 /* Soft glass harness chips */
@@ -389,14 +378,14 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .harness-chip:hover {
   color: var(--accent);
   box-shadow:
-    4px 4px 10px rgba(22, 119, 255, 0.10),
+    4px 4px 10px color-mix(in oklab, var(--accent), transparent 90%),
     -2px -2px 8px rgba(255, 255, 255, 1),
     0 0 0 1px color-mix(in oklab, var(--accent), transparent 70%);
 }
 .harness-chip.is-active-panel {
   color: var(--accent); background: var(--surface-warm);
   box-shadow:
-    inset 1px 1px 3px rgba(22, 119, 255, 0.08),
+    inset 1px 1px 3px color-mix(in oklab, var(--accent), transparent 92%),
     0 0 0 1px color-mix(in oklab, var(--accent), transparent 55%);
 }
 .harness-chip .pulse { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; background: var(--muted); }
@@ -455,24 +444,19 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 }
 .chat-header-sub {
   margin: 3px 0 0; font-size: 12px; color: var(--muted);
-  display: flex; align-items: center; gap: 10px;
+  display: flex; align-items: center; gap: 6px;
   min-width: 0; width: 100%;
 }
 .chat-header-sub .chat-sub-role {
-  min-width: 0; flex: 1 1 auto;
+  min-width: 0; flex: 0 1 auto;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.chat-header-sub .chat-sub-projects {
-  flex: 0 1 auto; max-width: 52%;
-  display: inline-flex; align-items: center; justify-content: flex-end; gap: 4px;
-  min-width: 0;
-  color: var(--fg-2);
-}
+.chat-header-sub .chat-sub-dot { color: var(--border); flex-shrink: 0; }
 .chat-header-sub .chat-sub-proj {
   appearance: none; border: 0; background: transparent; padding: 0;
   font: inherit; font-weight: 550; color: var(--fg-2);
   cursor: pointer; white-space: nowrap;
-  max-width: 112px; overflow: hidden; text-overflow: ellipsis;
+  max-width: 180px; overflow: hidden; text-overflow: ellipsis;
 }
 .chat-header-sub .chat-sub-proj:hover { color: var(--accent); }
 .chat-header-sub .chat-sub-proj-sep { color: var(--border); flex-shrink: 0; }
@@ -480,67 +464,52 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .chat-header-actions {
   display: flex; align-items: center; gap: 6px; flex-shrink: 0; max-width: 54%;
 }
-.header-harness-stack {
-  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end;
+/* Header right: CLI name tags + icon-only collab button */
+.header-cli-tags {
+  display: flex; align-items: center; gap: 6px; min-width: 0;
+  font-family: var(--font-mono); font-size: 10px; font-weight: 550;
+  color: var(--muted); letter-spacing: 0.01em; overflow: hidden;
 }
-/* Header right: harness pills (task on top, CLI name below) */
-.header-harness-pill {
-  min-height: 34px; max-width: 168px; padding: 4px 12px 4px 10px; border-radius: 10px;
-  border: 1px solid color-mix(in oklab, var(--border), transparent 20%);
-  background: var(--surface);
-  box-shadow: var(--elev-soft-sm);
-  display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px;
-  color: var(--fg); cursor: pointer; text-align: left;
-  transition: border-color var(--motion-fast) var(--ease-standard), background var(--motion-fast) var(--ease-standard);
+.header-cli-tag {
+  display: inline-flex; align-items: center; gap: 5px;
+  height: 22px; padding: 0 8px; border-radius: var(--radius-pill);
+  border: 1px solid rgba(217, 222, 231, 0.7);
+  background: transparent; color: var(--fg-2); font: inherit;
+  white-space: nowrap; max-width: 116px; overflow: hidden; text-overflow: ellipsis;
+  cursor: pointer;
+  transition: border-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard);
 }
-.header-harness-pill:hover {
-  border-color: color-mix(in oklab, var(--accent), transparent 55%);
-  background: color-mix(in oklab, var(--accent), transparent 94%);
+.header-cli-tag:hover { color: var(--accent); border-color: color-mix(in oklab, var(--accent), transparent 55%); }
+.header-cli-tag.is-active-panel { color: var(--accent); border-color: color-mix(in oklab, var(--accent), transparent 45%); }
+.header-cli-tag .pulse { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; background: var(--border); }
+.header-cli-tag.is-running .pulse { background: var(--success); animation: pulse-dot 1.4s ease-out infinite; }
+.header-cli-tag.is-waiting .pulse { background: var(--warn); }
+.header-cli-tag.is-done .pulse { background: var(--accent); }
+.header-cli-tag.is-idle .pulse { background: var(--border); }
+.header-cli-tag.is-error .pulse { background: var(--danger); }
+.header-cli-empty { font-size: 10px; color: var(--muted); white-space: nowrap; }
+.collab-wrap { position: relative; display: inline-flex; }
+.collab-tip {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 40;
+  padding: 5px 9px; border-radius: 7px;
+  border: 1px solid rgba(217, 222, 231, 0.7);
+  background: var(--surface); box-shadow: var(--elev-raised);
+  font-size: 11px; font-weight: 550; color: var(--fg); white-space: nowrap;
+  opacity: 0; visibility: hidden; transform: translateY(-4px);
+  transition: opacity var(--motion-fast) var(--ease-standard), transform var(--motion-fast) var(--ease-standard), visibility var(--motion-fast);
+  pointer-events: none;
 }
-.header-harness-pill.is-active-panel {
-  border-color: color-mix(in oklab, var(--accent), transparent 45%);
-  background: color-mix(in oklab, var(--accent), transparent 92%);
-}
-.header-harness-task {
-  font-size: 10px; font-weight: 500; color: var(--muted); line-height: 1.15;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 144px;
-}
-.header-harness-name-row {
-  display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 144px;
-}
-.header-harness-pill .pulse {
-  width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; background: var(--muted);
-}
-.header-harness-pill.is-running .pulse { background: var(--success); animation: pulse-dot 1.4s ease-out infinite; }
-.header-harness-pill.is-waiting .pulse { background: var(--warn); }
-.header-harness-pill.is-done .pulse { background: var(--accent); }
-.header-harness-pill.is-idle .pulse { background: var(--border); }
-.header-harness-pill.is-error .pulse { background: var(--danger); }
-.header-harness-name {
-  font-size: 12px; font-weight: 650; line-height: 1.15;
-  font-family: var(--font-mono); letter-spacing: -0.01em;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.header-harness-more {
-  height: 28px; padding: 0 8px; border-radius: var(--radius-pill);
-  font-size: 11px; color: var(--muted); font-family: var(--font-mono);
-  background: transparent; display: inline-flex; align-items: center;
-}
-.header-harness-empty {
-  border: 1px dashed var(--border); border-radius: var(--radius-pill);
-  background: transparent; color: var(--muted);
-  padding: 0 12px; height: 30px;
-  font-size: 12px; font-weight: 500;
-  display: inline-flex; align-items: center;
+.collab-wrap:hover .collab-tip, .collab-wrap:focus-within .collab-tip {
+  opacity: 1; visibility: visible; transform: translateY(0);
 }
 .btn-header-collab {
-  height: 32px; padding: 0 12px; border-radius: var(--radius-pill);
+  width: 32px; height: 32px; padding: 0; border-radius: 8px;
   border: 1px solid color-mix(in oklab, var(--border), transparent 20%);
   background: var(--surface);
   box-shadow: var(--elev-soft-sm);
   color: var(--fg); font-size: 12px; font-weight: 600;
-  white-space: nowrap; flex-shrink: 0;
-  display: inline-flex; align-items: center; justify-content: center;
+  white-space: nowrap; flex-shrink: 0; cursor: pointer;
+  display: grid; place-items: center;
   transition: border-color var(--motion-fast) var(--ease-standard),
               background var(--motion-fast) var(--ease-standard),
               color var(--motion-fast) var(--ease-standard);
@@ -555,6 +524,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   border-color: color-mix(in oklab, var(--accent), transparent 45%);
   background: color-mix(in oklab, var(--accent), transparent 90%);
 }
+.btn-header-collab svg { width: 16px; height: 16px; display: block; }
 
 
 /* Messages */
@@ -562,7 +532,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   flex: 1; min-height: 0; overflow-y: auto;
   padding: var(--space-5) var(--space-6) var(--space-4);
   background:
-    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(22, 119, 255, 0.03), transparent 70%),
+    radial-gradient(ellipse 80% 40% at 50% 0%, color-mix(in oklab, var(--accent), transparent 97%), transparent 70%),
     linear-gradient(180deg, #fafbfc 0%, var(--bg) 100%);
 }
 .day-sep { display: flex; align-items: center; justify-content: center; margin: var(--space-3) 0 var(--space-5); }
@@ -589,13 +559,13 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   height: 16px; display: inline-flex; align-items: center; font-weight: 500;
 }
 .msg-bubble {
-  display: inline-block; padding: 12px 16px; border-radius: 18px;
-  background: var(--surface);
+  display: inline-block; padding: 11px 14px; border-radius: 14px;
+  background: var(--surface-warm);
   font-size: var(--text-sm); line-height: var(--leading-body);
   color: var(--fg); word-break: break-word;
 }
 .msg-row.mine .msg-bubble {
-  background: linear-gradient(145deg, #3d8eff, var(--accent));
+  background: var(--accent);
   color: var(--accent-on);
   border-bottom-right-radius: 6px;
 }
@@ -653,7 +623,8 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   background: var(--bg);
   box-shadow: var(--elev-soft), var(--elev-ring);
 }
-.composer-toolbar { display: flex; align-items: center; gap: 4px; }
+/* toolbar icons align with the textarea's text edge */
+.composer-toolbar { display: flex; align-items: center; gap: 4px; margin-left: -8px; }
 .composer-toolbar .icon-btn {
   position: relative;
   width: 32px; height: 32px; color: var(--muted);
@@ -719,7 +690,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .composer-input::placeholder { color: var(--muted); }
 .composer-input:focus { outline: none; box-shadow: none; }
 .composer-footer {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+  display: flex; align-items: center; justify-content: flex-end; gap: var(--space-3);
 }
 .composer-hint { font-size: 11px; color: var(--muted); padding-left: 8px; }
 .composer-actions { display: flex; align-items: center; gap: 8px; }
@@ -738,17 +709,14 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 }
 .btn-add svg { width: 16px; height: 16px; }
 .btn-send {
-  height: 36px; padding: 0 18px; border-radius: var(--radius-pill);
-  background: linear-gradient(145deg, #3d8eff, var(--accent));
+  height: 34px; padding: 0 16px; border-radius: 8px;
+  background: var(--accent);
   color: var(--accent-on); font-size: 13px; font-weight: 600;
   display: inline-flex; align-items: center; gap: 6px;
-  box-shadow: 4px 6px 14px rgba(22, 119, 255, 0.28);
+  box-shadow: 4px 6px 14px color-mix(in oklab, var(--accent), transparent 72%);
   transition: all var(--motion-fast);
 }
-.btn-send:hover:not(:disabled) {
-  background: var(--accent-hover);
-  box-shadow: 5px 8px 18px rgba(22, 119, 255, 0.35);
-}
+.btn-send:hover:not(:disabled) { background: #245bdb; }
 .btn-send:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
 .btn-send svg { width: 14px; height: 14px; }
 
@@ -895,9 +863,16 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   border-bottom: 1px solid rgba(217, 222, 231, 0.45);
 }
 .harness-panel-head-row { display: flex; align-items: center; gap: var(--space-2); }
+.harness-panel-ident { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
+.panel-cli-tag {
+  font-size: 10px; font-weight: 500; color: var(--muted);
+  font-family: var(--font-mono); letter-spacing: 0.01em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 .harness-panel-head h3 {
-  margin: 0; font-size: 13px; font-weight: 650; flex: 1; min-width: 0;
-  font-family: var(--font-mono); letter-spacing: -0.01em;
+  margin: 0; font-size: 13px; font-weight: 650; min-width: 0; max-width: 100%;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  letter-spacing: -0.01em;
 }
 .harness-tabs {
   display: flex; gap: 4px; overflow-x: auto; padding: 3px;
@@ -983,9 +958,9 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 }
 .btn-primary-sm {
   height: 32px; padding: 0 14px; border-radius: var(--radius-pill);
-  background: linear-gradient(145deg, #3d8eff, var(--accent));
+  background: var(--accent);
   color: var(--accent-on); font-size: var(--text-xs); font-weight: 600; margin-left: auto;
-  box-shadow: 3px 5px 12px rgba(22, 119, 255, 0.25);
+  box-shadow: 3px 5px 12px color-mix(in oklab, var(--accent), transparent 75%);
 }
 .btn-primary-sm:hover { background: var(--accent-hover); }
 
@@ -1032,15 +1007,16 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .hov-head-meta {
   font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums;
 }
-/* 默认只显示 harness 列表；点击后进入全屏终端专注 */
+/* 左右分屏：左列表点选，右终端即时切换 */
 .hov-split {
   flex: 1; min-height: 0;
-  display: grid; grid-template-columns: 1fr;
+  display: grid; grid-template-columns: minmax(260px, 320px) 1fr;
 }
 .hov-tree {
   min-width: 0; min-height: 0; overflow-y: auto;
   background: var(--surface);
   padding: 8px 0;
+  border-right: 1px solid rgba(217, 222, 231, 0.5);
 }
 /* 专注模式：整页终端，隐藏列表与侧栏 */
 .app-body.mode-overview.is-term-focus {
@@ -1063,7 +1039,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   padding: 12px 16px;
 }
 .harness-overview.is-term-focus #btn-close-hov-term { display: grid; }
-.harness-overview:not(.is-term-focus) .hov-term { display: none; }
+.harness-overview:not(.is-term-focus) .hov-term { display: flex; }
 .hov-group { margin-bottom: 2px; }
 .hov-group-head {
   width: 100%; text-align: left;
@@ -1117,12 +1093,12 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   font-size: 10px; color: var(--muted); white-space: nowrap; flex-shrink: 0;
 }
 .hov-row.is-running .hov-row-state { color: var(--success); }
-.hov-row.is-waiting .hov-row-state { color: #b45309; }
+.hov-row.is-waiting .hov-row-state { color: var(--warn); }
 .hov-tree-empty {
   padding: 24px 16px; text-align: center; font-size: 12px; color: var(--muted);
 }
 .hov-term {
-  display: none; flex-direction: column; min-width: 0; min-height: 0;
+  display: flex; flex-direction: column; min-width: 0; min-height: 0;
   background: var(--bg);
 }
 .hov-term.is-empty {
@@ -1217,6 +1193,32 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .pm-proj-top {
   display: flex; align-items: center; gap: 8px;
 }
+.pm-proj-all {
+  margin: 8px 8px 0;
+  border-bottom: 1px solid var(--border-soft);
+  padding-bottom: 10px; border-radius: 8px;
+}
+.pm-issue-proj {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 10.5px; color: var(--muted);
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.pm-issue-proj-dot { width: 6px; height: 6px; border-radius: 2px; flex-shrink: 0; }
+.pm-proj-src {
+  display: flex; align-items: center; gap: 5px;
+  margin-top: 4px; padding-left: 30px;
+  font-family: var(--font-mono); font-size: 10.5px; color: var(--muted);
+  min-width: 0; max-width: 100%; overflow: hidden;
+}
+/* 路径保留尾部，从左侧省略 */
+.pm-proj-src-text {
+  flex: 1; min-width: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  direction: rtl; text-align: left; unicode-bidi: plaintext;
+}
+.pm-proj-src svg { width: 11px; height: 11px; flex-shrink: 0; }
+.pj-picker { display: flex; gap: 8px; }
+.pj-picker .ct-input { flex: 1; }
 .pm-proj-icon {
   width: 22px; height: 22px; border-radius: 7px;
   display: grid; place-items: center; flex-shrink: 0;
@@ -1235,7 +1237,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 }
 .pm-proj-status.is-in_progress { color: var(--success); background: color-mix(in oklab, var(--success), transparent 90%); }
 .pm-proj-status.is-planned { color: var(--muted); }
-.pm-proj-status.is-paused { color: #b45309; background: color-mix(in oklab, var(--warn), transparent 88%); }
+.pm-proj-status.is-paused { color: var(--warn); background: color-mix(in oklab, var(--warn), transparent 88%); }
 .pm-proj-status.is-completed { color: var(--accent); background: color-mix(in oklab, var(--accent), transparent 92%); }
 .pm-proj-progress {
   display: flex; align-items: center; gap: 8px;
@@ -1261,6 +1263,42 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   min-width: 0; min-height: 0; display: flex; flex-direction: column;
   background: var(--bg);
 }
+.pm-toolbar {
+  flex-shrink: 0; display: flex; align-items: center; gap: 10px;
+  padding: 10px 18px; border-bottom: 1px solid rgba(217, 222, 231, 0.4);
+  overflow-x: auto;
+}
+.pm-seg { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.pm-seg-btn {
+  height: 28px; padding: 0 12px; border-radius: 8px;
+  border: 1px solid transparent; background: transparent;
+  font-size: 12.5px; font-weight: 550; color: var(--muted); cursor: pointer;
+  white-space: nowrap; flex-shrink: 0;
+  transition: background var(--motion-fast), color var(--motion-fast), border-color var(--motion-fast);
+}
+.pm-seg-btn:hover { color: var(--fg-2); background: rgba(0, 0, 0, 0.03); }
+.pm-seg-btn.is-on {
+  color: var(--fg); background: var(--surface);
+  border-color: rgba(217, 222, 231, 0.8);
+}
+.pm-toolbar-right { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.pm-live-chip {
+  height: 28px; padding: 0 12px; border-radius: 8px;
+  border: 1px solid rgba(217, 222, 231, 0.8); background: var(--surface);
+  display: inline-flex; align-items: center;
+  font-size: 12px; color: var(--fg-2); white-space: nowrap; flex-shrink: 0;
+}
+.pm-tool-btn {
+  height: 28px; padding: 0 11px; border-radius: 8px;
+  border: 1px solid rgba(217, 222, 231, 0.8); background: var(--surface);
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 500; color: var(--fg-2); cursor: pointer;
+  white-space: nowrap; flex-shrink: 0;
+  transition: color var(--motion-fast), border-color var(--motion-fast);
+}
+.pm-tool-btn:hover { color: var(--accent); border-color: color-mix(in oklab, var(--accent), transparent 55%); }
+.pm-tool-btn.is-on { color: var(--fg); }
+.pm-tool-btn svg { width: 14px; height: 14px; }
 .pm-main-head {
   flex-shrink: 0; padding: 14px 18px 12px;
   border-bottom: 1px solid rgba(217, 222, 231, 0.45);
@@ -1288,82 +1326,102 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 }
 .pm-board {
   display: grid;
-  grid-template-columns: repeat(6, minmax(180px, 1fr));
+  grid-template-columns: repeat(6, minmax(230px, 1fr));
   gap: 10px;
-  align-content: start;
-  min-width: min(100%, 1120px);
+  align-content: stretch;
+  min-width: min(100%, 1420px);
+  min-height: 100%;
 }
 .pm-col {
-  min-width: 0; display: flex; flex-direction: column; gap: 8px;
-  padding: 10px;
-  border-radius: var(--radius-md);
-  background: color-mix(in oklab, var(--surface), var(--bg) 35%);
-  border: 1px solid rgba(217, 222, 231, 0.55);
-  min-height: 200px;
+  min-width: 0; display: flex; flex-direction: column; gap: 10px;
+  padding: 12px 12px 16px;
+  border-radius: 14px;
+  background: transparent;
+  border: none;
+  min-height: 260px;
 }
+.pm-col + .pm-col { border-left: 1px solid var(--border-soft); }
 .pm-col-head {
-  display: flex; align-items: center; gap: 6px;
-  font-size: 11px; font-weight: 600; color: var(--fg-2);
-  padding: 0 2px 4px; position: sticky; top: 0;
+  display: flex; align-items: center; gap: 7px;
+  font-size: 13px; font-weight: 650; color: var(--fg);
+  padding: 2px 2px 2px 0;
 }
-.pm-col-head .dot {
-  width: 6px; height: 6px; border-radius: 50%; background: var(--muted); flex-shrink: 0;
-}
-.pm-col-head .dot.is-backlog { background: var(--border); }
-.pm-col-head .dot.is-todo { background: var(--muted); }
-.pm-col-head .dot.is-in_progress { background: var(--success); }
-.pm-col-head .dot.is-in_review { background: var(--accent); }
-.pm-col-head .dot.is-done { background: #64748b; }
-.pm-col-head .dot.is-blocked { background: var(--danger); }
+.pm-col-ico { width: 15px; height: 15px; flex-shrink: 0; display: block; }
+.pm-col-ico.is-backlog { color: var(--border); }
+.pm-col-ico.is-todo { color: var(--muted); }
+.pm-col-ico.is-in_progress { color: #e8a33d; }
+.pm-col-ico.is-in_review { color: var(--success); }
+.pm-col-ico.is-done { color: var(--accent); }
+.pm-col-ico.is-blocked { color: var(--danger); }
 .pm-col-count {
-  margin-left: auto; font-family: var(--font-mono); font-size: 10px;
-  color: var(--muted); font-weight: 500;
+  font-size: 12px; color: var(--muted); font-weight: 500;
 }
+.pm-col-tools { margin-left: auto; display: flex; align-items: center; gap: 2px; }
+.pm-col-tool {
+  width: 22px; height: 22px; border: none; background: transparent; border-radius: 6px;
+  color: var(--muted); cursor: pointer; display: grid; place-items: center;
+  transition: background var(--motion-fast), color var(--motion-fast);
+}
+.pm-col-tool:hover { background: rgba(0, 0, 0, 0.05); color: var(--fg); }
+.pm-col-tool svg { width: 14px; height: 14px; }
 .pm-issue {
-  text-align: left; padding: 10px; border-radius: var(--radius-sm);
-  background: var(--bg); border: 1px solid rgba(217, 222, 231, 0.65);
-  display: flex; flex-direction: column; gap: 6px;
-  transition: border-color var(--motion-fast), background var(--motion-fast);
+  text-align: left; padding: 14px; border-radius: 10px;
+  background: var(--bg); border: 1px solid rgba(217, 222, 231, 0.7);
+  display: flex; flex-direction: column; gap: 8px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: border-color var(--motion-fast), box-shadow var(--motion-fast);
   cursor: pointer;
 }
 .pm-issue:hover {
   border-color: color-mix(in oklab, var(--accent), var(--border) 55%);
-  background: color-mix(in oklab, var(--accent), transparent 97%);
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.07);
 }
 .pm-issue.is-selected {
   border-color: color-mix(in oklab, var(--accent), var(--border) 40%);
   box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent), transparent 75%);
 }
 .pm-issue-key {
-  font-family: var(--font-mono); font-size: 10px; font-weight: 600;
-  color: var(--muted); letter-spacing: 0.02em;
+  display: flex; align-items: center; gap: 6px;
+  white-space: nowrap; min-width: 0; overflow: hidden;
+  font-size: 12px; font-weight: 500; color: var(--muted); letter-spacing: 0.01em;
 }
+.pm-issue-prio-ico { width: 13px; height: 13px; flex-shrink: 0; display: block; }
 .pm-issue-title {
-  font-size: 12px; font-weight: 550; color: var(--fg); line-height: 1.4;
+  font-size: 14px; font-weight: 650; color: var(--fg); line-height: 1.45;
+  letter-spacing: -0.01em; text-wrap: pretty;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.pm-issue-desc {
+  font-size: 12px; color: var(--muted); line-height: 1.5;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .pm-issue-foot {
   display: flex; align-items: center; gap: 6px; margin-top: 2px;
 }
+.pm-issue-updated { margin-left: auto; font-size: 11px; color: var(--muted); white-space: nowrap; }
 .pm-prio {
   font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 4px;
   color: var(--muted); background: color-mix(in oklab, var(--border), transparent 35%);
 }
 .pm-prio.is-urgent { color: #fff; background: var(--danger); }
-.pm-prio.is-high { color: #b45309; background: color-mix(in oklab, var(--warn), transparent 82%); }
+.pm-prio.is-high { color: var(--warn); background: color-mix(in oklab, var(--warn), transparent 82%); }
 .pm-prio.is-medium { color: var(--accent); background: color-mix(in oklab, var(--accent), transparent 90%); }
 .pm-prio.is-low { color: var(--muted); }
 .pm-assignee {
-  margin-left: auto; display: inline-flex; align-items: center; gap: 4px;
-  font-size: 10px; color: var(--fg-2);
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--fg-2);
 }
 .pm-assignee-av {
-  width: 16px; height: 16px; border-radius: 5px;
+  width: 18px; height: 18px; border-radius: 50%;
   display: grid; place-items: center; font-size: 8px; font-weight: 700; color: #fff;
 }
 .pm-issue-harness {
-  font-size: 10px; font-family: var(--font-mono); color: var(--muted);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  align-self: flex-start;
+  display: inline-flex; align-items: center; gap: 5px;
+  height: 22px; padding: 0 8px; border-radius: 6px;
+  background: color-mix(in oklab, var(--border), transparent 55%);
+  font-size: 11px; font-family: var(--font-mono); color: var(--fg-2);
+  max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .pm-new-issue {
   flex-shrink: 0;
@@ -1377,10 +1435,11 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 }
 .pm-col-cards {
   flex: 1; min-height: 0;
-  display: flex; flex-direction: column; gap: 8px;
+  display: flex; flex-direction: column; gap: 10px;
 }
 .pm-col-empty {
-  font-size: 11px; color: var(--muted); padding: 8px 2px;
+  flex: 1; display: grid; place-items: center;
+  font-size: 12px; color: var(--muted); padding: 24px 2px;
 }
 .pm-col-add {
   flex-shrink: 0;
@@ -1492,6 +1551,274 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   flex: 1; display: grid; place-items: center;
   color: var(--muted); font-size: 13px; padding: 40px 16px;
 }
+/* ── 设置（Multica 风格：Runtimes / Agents / Autopilots / Usage） ── */
+.app-body.mode-settings { grid-template-columns: var(--rail-w) 1fr; }
+.app-body.mode-settings .chat-list,
+.app-body.mode-settings .chat-pane { display: none; }
+.settings-view {
+  display: none; min-width: 0; min-height: 0;
+  grid-column: 2 / -1;
+  background: var(--bg);
+}
+.app-body.mode-settings .settings-view { display: grid; grid-template-columns: 220px 1fr; }
+.app-body.mode-settings .docs-view,
+.app-body.mode-settings .drive-view,
+.app-body.mode-settings .contacts-view,
+.app-body.mode-settings .projects-view,
+.app-body.mode-settings .harness-overview { display: none; }
+.st-side {
+  min-width: 0; min-height: 0; overflow-y: auto;
+  background: var(--surface);
+  border-right: 1px solid rgba(217, 222, 231, 0.5);
+  padding: 14px 10px;
+}
+.st-side-head h1 { margin: 0 0 10px; padding: 0 8px; font-size: 16px; font-weight: 650; letter-spacing: -0.02em; }
+.st-nav { display: flex; flex-direction: column; gap: 2px; }
+.st-nav-group {
+  padding: 10px 8px 4px; font-size: 10.5px; font-weight: 600; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.st-nav-item {
+  text-align: left; padding: 7px 8px; border-radius: 8px;
+  font-size: 13px; font-weight: 500; color: var(--fg-2);
+  background: transparent; cursor: pointer;
+  transition: background var(--motion-fast), color var(--motion-fast);
+}
+.st-nav-item:hover { background: rgba(0, 0, 0, 0.035); color: var(--fg); }
+.st-nav-item.is-active { background: color-mix(in oklab, var(--accent), transparent 92%); color: var(--accent); font-weight: 600; }
+.st-main { min-width: 0; min-height: 0; overflow-y: auto; padding: 22px 28px 40px; }
+.st-page { max-width: 760px; }
+.st-page-head { margin-bottom: 4px; display: flex; align-items: center; gap: 12px; }
+.st-page-head h2 { margin: 0; font-size: 18px; font-weight: 650; letter-spacing: -0.02em; flex: 1; }
+.st-page-sub { margin: 4px 0 14px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+.st-table {
+  width: 100%; border: 1px solid rgba(217, 222, 231, 0.75); border-radius: 12px;
+  background: var(--surface); overflow: hidden;
+}
+.st-tr {
+  display: grid; align-items: center; gap: 12px;
+  padding: 11px 16px; border-bottom: 1px solid rgba(217, 222, 231, 0.4);
+}
+.st-tr:last-child { border-bottom: none; }
+.st-tr.is-head {
+  padding: 8px 16px; font-size: 10.5px; font-weight: 600; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.05em;
+  background: rgba(0, 0, 0, 0.015);
+}
+.st-tr-agents { grid-template-columns: minmax(120px, 1.2fr) 1fr 1fr auto; }
+.st-tr-auto { grid-template-columns: minmax(140px, 1.4fr) 1fr 1fr auto; }
+.st-cell { min-width: 0; font-size: 12.5px; color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-cell-sub { display: block; font-size: 11px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-cell-mono { font-family: var(--font-mono); font-size: 11.5px; color: var(--fg-2); }
+.st-agent-cell { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.st-agent-av {
+  width: 24px; height: 24px; border-radius: 7px; flex-shrink: 0;
+  display: grid; place-items: center; color: #fff; font-size: 10px; font-weight: 700;
+}
+.st-trigger-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  height: 22px; padding: 0 8px; border-radius: 6px;
+  background: rgba(0, 0, 0, 0.035); color: var(--fg-2);
+  font-size: 11px; font-weight: 550; white-space: nowrap;
+}
+.st-trigger-chip svg { width: 12px; height: 12px; }
+.st-run-fail { color: var(--danger); }
+.st-usage-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+.st-usage-card {
+  border: 1px solid rgba(217, 222, 231, 0.75); border-radius: 12px; background: var(--surface);
+  padding: 12px 14px;
+}
+.st-usage-card .num { font-size: 20px; font-weight: 650; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.st-usage-card .lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.st-usage-row { display: grid; grid-template-columns: minmax(110px, 0.9fr) 1fr auto; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid rgba(217, 222, 231, 0.4); }
+.st-usage-row:last-child { border-bottom: none; }
+.st-usage-bar { height: 6px; border-radius: 3px; background: rgba(0, 0, 0, 0.05); overflow: hidden; }
+.st-usage-bar i { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
+.st-usage-val { font-family: var(--font-mono); font-size: 11.5px; color: var(--fg-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* 看板：智能体工作中指示器 + 详情时间线 */
+.pm-working {
+  display: inline-flex; align-items: center; gap: 4px;
+  margin-left: 6px; padding: 1px 6px; border-radius: var(--radius-pill);
+  background: color-mix(in oklab, var(--success), transparent 90%);
+  color: var(--success); font-size: 10px; font-weight: 600;
+}
+.pm-working .pulse { width: 5px; height: 5px; border-radius: 50%; background: var(--success); animation: pulse-dot 1.4s ease-out infinite; }
+.pm-live-chip { cursor: pointer; transition: color var(--motion-fast), border-color var(--motion-fast); }
+.pm-live-chip:hover { color: var(--accent); border-color: color-mix(in oklab, var(--accent), transparent 55%); }
+.pm-live-chip.is-on {
+  color: var(--accent); font-weight: 600;
+  border-color: color-mix(in oklab, var(--accent), transparent 50%);
+  background: color-mix(in oklab, var(--accent), transparent 93%);
+}
+.pm-picker { display: flex; flex-wrap: wrap; gap: 6px; }
+.pm-type-tag {
+  height: 17px; padding: 0 5px; border-radius: 4px;
+  font-size: 10px; font-weight: 650; letter-spacing: 0;
+  display: inline-flex; align-items: center;
+  white-space: nowrap; flex-shrink: 0;
+}
+.pm-type-tag.is-task { color: var(--accent); background: color-mix(in oklab, var(--accent), transparent 90%); }
+.pm-type-tag.is-issue { color: var(--danger); background: color-mix(in oklab, var(--danger), transparent 90%); }
+.pm-type-hint { font-size: 11px; color: var(--muted); margin-left: 2px; }
+.pm-issue-num {
+  flex: 1; min-width: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+.pm-working { flex-shrink: 0; margin-left: auto; }
+.pm-exec {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 12px; border-radius: 9px;
+  border: 1px solid rgba(217, 222, 231, 0.75); background: var(--surface);
+  font-size: 12px;
+}
+.pm-exec .pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--border); flex-shrink: 0; }
+.pm-exec.is-running .pulse { background: var(--success); animation: pulse-dot 1.4s ease-out infinite; }
+.pm-exec-cli { font-family: var(--font-mono); font-weight: 600; color: var(--fg); }
+.pm-exec-state { color: var(--muted); flex: 1; }
+.pm-exec-open {
+  height: 24px; padding: 0 9px; border-radius: 6px;
+  border: 1px solid rgba(217, 222, 231, 0.9); background: var(--bg);
+  font-size: 11px; font-weight: 550; color: var(--fg-2); cursor: pointer;
+}
+.pm-exec-open:hover { color: var(--accent); border-color: color-mix(in oklab, var(--accent), transparent 55%); }
+.pm-timeline { display: flex; flex-direction: column; margin-top: 2px; }
+.pm-tl-item { position: relative; display: flex; gap: 10px; padding: 5px 0 5px 2px; }
+.pm-tl-item::before {
+  content: ""; position: absolute; left: 5px; top: 16px; bottom: -4px;
+  width: 1px; background: rgba(217, 222, 231, 0.7);
+}
+.pm-tl-item:last-child::before { display: none; }
+.pm-tl-dot {
+  width: 7px; height: 7px; border-radius: 50%; margin-top: 5px; flex-shrink: 0;
+  background: var(--border);
+}
+.pm-tl-item.is-agent .pm-tl-dot { background: var(--accent); }
+.pm-tl-body { font-size: 12px; color: var(--fg-2); line-height: 1.5; min-width: 0; }
+.pm-tl-who { font-weight: 600; color: var(--fg); margin-right: 2px; }
+.pm-tl-when { margin-left: 6px; font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+.pm-comment-row { display: flex; gap: 8px; margin-top: 10px; }
+.pm-comment-row .pm-input { flex: 1; }
+/* 设置：模型授权 / CLI / 扩展 */
+.st-sub-head { margin: 18px 0 8px; font-size: 12px; font-weight: 650; color: var(--fg-2); }
+.st-prov {
+  border: 1px solid var(--border-soft); border-radius: 12px; background: var(--bg);
+  margin-bottom: 12px; overflow: hidden;
+}
+.st-prov-head { display: flex; align-items: center; gap: 10px; padding: 13px 16px; }
+.st-prov-mark {
+  width: 32px; height: 32px; border-radius: 9px; flex-shrink: 0;
+  display: grid; place-items: center; background: var(--surface-warm);
+  font-size: 13px; font-weight: 700; color: var(--fg-2);
+}
+.st-prov-titles { flex: 1; min-width: 0; }
+.st-prov-name { font-size: 13.5px; font-weight: 650; display: flex; align-items: center; gap: 8px; }
+.st-prov-acct { font-size: 11.5px; color: var(--muted); margin-top: 1px; font-family: var(--font-mono); }
+.st-badge {
+  height: 19px; padding: 0 7px; border-radius: 5px;
+  font-size: 10.5px; font-weight: 600; display: inline-flex; align-items: center;
+}
+.st-badge.is-connected { color: var(--success); background: color-mix(in oklab, var(--success), transparent 90%); }
+.st-badge.is-expired { color: var(--warn); background: color-mix(in oklab, var(--warn), transparent 88%); }
+.st-badge.is-disconnected { color: var(--muted); background: var(--surface-warm); }
+.st-model-list { border-top: 1px solid var(--border-soft); }
+.st-model-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 9px 16px 9px 26px;
+  border-bottom: 1px solid var(--border-soft);
+}
+.st-model-row:last-child { border-bottom: none; }
+.st-model-name { font-family: var(--font-mono); font-size: 12px; color: var(--fg); }
+.st-model-locked { font-size: 11px; color: var(--muted); }
+.st-tr-cli { grid-template-columns: minmax(140px, 1.5fr) 80px 78px 90px auto; }
+.st-tr-ext { grid-template-columns: minmax(160px, 1.6fr) 1fr auto; }
+.st-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+.st-field label { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+.st-field .ct-input { width: 100%; }
+.st-hint { margin: 2px 0 6px; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+.st-auth-tabs { display: flex; gap: 6px; margin: 10px 0 14px; }
+.st-oauth {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px; border-radius: 10px; background: var(--surface);
+  margin-bottom: 6px;
+}
+/* 新增 Issue 弹窗 */
+.pm-modal-overlay {
+  position: absolute; inset: 0; z-index: 80;
+  background: rgba(31, 35, 41, 0.3);
+  display: grid; place-items: start center;
+  padding-top: 12vh;
+}
+.pm-modal-overlay[hidden] { display: none; }
+.pm-modal {
+  width: min(620px, calc(100vw - 48px));
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid rgba(217, 222, 231, 0.7);
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.22);
+  display: flex; flex-direction: column;
+  animation: pm-modal-in 160ms var(--ease-standard);
+}
+@keyframes pm-modal-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+.pm-modal-head {
+  display: flex; align-items: center; gap: 6px;
+  padding: 12px 14px 0;
+}
+.pm-modal-crumb {
+  font-size: 12px; color: var(--muted);
+  max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.pm-modal-crumb.is-strong { color: var(--fg); font-weight: 600; }
+.pm-modal-crumb-sep { color: var(--border); font-size: 12px; }
+.pm-modal-close {
+  margin-left: auto; width: 28px; height: 28px; border-radius: 7px;
+  display: grid; place-items: center; color: var(--muted); cursor: pointer;
+  background: transparent;
+}
+.pm-modal-close:hover { background: rgba(0, 0, 0, 0.04); color: var(--fg); }
+.pm-modal-close svg { width: 15px; height: 15px; }
+.pm-modal-body { padding: 8px 18px 4px; display: flex; flex-direction: column; }
+.pm-modal-title {
+  border: none; background: transparent; outline: none;
+  font-size: 18px; font-weight: 650; color: var(--fg);
+  padding: 8px 0 2px; letter-spacing: -0.01em;
+}
+.pm-modal-title::placeholder { color: color-mix(in oklab, var(--muted), transparent 30%); }
+.pm-modal-desc {
+  border: none; background: transparent; outline: none; resize: none;
+  font-size: 13px; color: var(--fg); line-height: 1.55;
+  padding: 4px 0 8px; font-family: inherit;
+}
+.pm-modal-desc::placeholder { color: color-mix(in oklab, var(--muted), transparent 20%); }
+.pm-modal-chips { display: flex; flex-direction: column; gap: 8px; padding: 6px 0 12px; }
+.pm-chip-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.pm-chip-label { font-size: 11px; color: var(--muted); width: 44px; flex-shrink: 0; }
+.pm-chip {
+  height: 26px; padding: 0 10px; border-radius: 7px;
+  border: 1px solid rgba(217, 222, 231, 0.9); background: var(--bg);
+  font-size: 12px; font-weight: 500; color: var(--fg-2); cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+  transition: color var(--motion-fast), border-color var(--motion-fast), background var(--motion-fast);
+}
+.pm-chip:hover { color: var(--fg); border-color: var(--border); }
+.pm-chip-av {
+  width: 16px; height: 16px; border-radius: 5px; flex-shrink: 0;
+  display: grid; place-items: center; color: #fff; font-size: 9px; font-weight: 700;
+}
+.pm-chip.is-on {
+  color: var(--accent); font-weight: 600;
+  border-color: color-mix(in oklab, var(--accent), transparent 50%);
+  background: color-mix(in oklab, var(--accent), transparent 93%);
+}
+.pm-modal-foot {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 18px;
+  border-top: 1px solid rgba(217, 222, 231, 0.55);
+}
+.pm-modal-foot .pm-form-error { flex: 1; color: var(--danger); font-size: 12px; }
 .pm-sidebar::-webkit-scrollbar,
 .pm-board-wrap::-webkit-scrollbar,
 .pm-detail-body::-webkit-scrollbar,
@@ -1527,78 +1854,29 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .app-body.mode-overview .docs-view,
 .app-body.mode-drive .docs-view,
 .app-body.mode-contacts .docs-view { display: none; }
-.docs-layout {
-  flex: 1; min-height: 0;
-  display: grid;
-  grid-template-columns: 220px 1fr;
-}
-.docs-side {
-  min-width: 0; min-height: 0; overflow-y: auto;
-  background: var(--surface);
-  border-right: 1px solid rgba(217, 222, 231, 0.5);
-  display: flex; flex-direction: column;
-  padding: 14px 12px;
-  gap: 6px;
-}
-.docs-side-brand {
-  display: flex; align-items: center; gap: 8px;
-  padding: 4px 8px 12px;
-  border-bottom: 1px solid rgba(217, 222, 231, 0.4);
-  margin-bottom: 6px;
-}
-.docs-side-brand .docs-logo {
-  width: 28px; height: 28px; border-radius: 8px;
-  background: var(--accent); color: #fff;
-  display: grid; place-items: center; flex-shrink: 0;
-}
-.docs-side-brand .docs-logo svg { width: 16px; height: 16px; }
-.docs-side-brand-text { min-width: 0; }
-.docs-side-brand-text strong {
-  display: block; font-size: 13px; font-weight: 650; letter-spacing: -0.02em;
-}
-.docs-side-brand-text span {
-  display: block; font-size: 11px; color: var(--muted);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.docs-side-actions {
-  display: flex; flex-direction: column; gap: 6px;
-  padding: 0 4px 8px;
-}
+.docs-layout { flex: 1; min-height: 0; display: flex; }
+.docs-layout > .docs-main { flex: 1 1 auto; min-width: 0; }
+.docs-title { margin: 0 auto 0 0; font-size: 16px; font-weight: 650; letter-spacing: -0.02em; }
+.docs-btn-new, .docs-btn-upload { flex-shrink: 0; padding: 0 12px; }
 .docs-btn-new {
-  height: 36px; border-radius: 8px;
+  height: 32px; border-radius: 8px;
   background: var(--accent); color: var(--accent-on);
-  font-size: 13px; font-weight: 600;
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font-size: 12.5px; font-weight: 600;
   transition: background var(--motion-fast);
 }
 .docs-btn-new:hover { background: var(--accent-hover); }
-.docs-btn-new svg { width: 16px; height: 16px; }
+.docs-btn-new svg { width: 15px; height: 15px; }
 .docs-btn-upload {
-  height: 34px; border-radius: 8px;
-  border: 1px solid rgba(217, 222, 231, 0.85);
-  background: var(--bg); color: var(--fg);
-  font-size: 13px; font-weight: 500;
+  height: 32px; border-radius: 8px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg); color: var(--fg-2);
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font-size: 12.5px; font-weight: 500;
   transition: background var(--motion-fast), border-color var(--motion-fast);
 }
-.docs-btn-upload:hover { background: color-mix(in oklab, var(--surface), var(--bg) 40%); border-color: var(--border); }
-.docs-btn-upload svg { width: 15px; height: 15px; }
-.docs-nav {
-  display: flex; flex-direction: column; gap: 2px; padding: 4px 0;
-}
-.docs-nav-item {
-  height: 36px; padding: 0 10px; border-radius: 8px;
-  display: flex; align-items: center; gap: 8px;
-  font-size: 13px; font-weight: 500; color: var(--fg-2);
-  text-align: left; width: 100%;
-  transition: background var(--motion-fast), color var(--motion-fast);
-}
-.docs-nav-item:hover { background: color-mix(in oklab, var(--bg), transparent 25%); color: var(--fg); }
-.docs-nav-item.is-active {
-  background: color-mix(in oklab, var(--accent), transparent 92%);
-  color: var(--accent); font-weight: 600;
-}
-.docs-nav-item svg { width: 16px; height: 16px; flex-shrink: 0; opacity: 0.85; }
+.docs-btn-upload:hover { background: var(--surface-warm); border-color: var(--border); }
+.docs-btn-upload svg { width: 14px; height: 14px; }
 .docs-main {
   min-width: 0; min-height: 0; display: flex; flex-direction: column;
   background: var(--bg);
@@ -1807,10 +2085,8 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   background: var(--surface); font-weight: 600; color: var(--fg);
 }
 .docs-list::-webkit-scrollbar,
-.docs-side::-webkit-scrollbar,
 .docs-reader-scroll::-webkit-scrollbar { width: 6px; }
 .docs-list::-webkit-scrollbar-thumb,
-.docs-side::-webkit-scrollbar-thumb,
 .docs-reader-scroll::-webkit-scrollbar-thumb {
   background: color-mix(in oklab, var(--border), var(--muted) 15%);
   border-radius: 3px;
@@ -2270,7 +2546,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   flex-shrink: 0;
 }
 .ct-avatar.is-team {
-  background: linear-gradient(145deg, #3d8eff, var(--accent));
+  background: var(--accent);
   font-size: 11px;
 }
 .ct-item-main { min-width: 0; }
@@ -2314,7 +2590,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   flex-shrink: 0;
 }
 .ct-detail-avatar.is-team {
-  background: linear-gradient(145deg, #3d8eff, var(--accent));
+  background: var(--accent);
 }
 .ct-detail-titles { min-width: 0; flex: 1; }
 .ct-detail-titles h2 {
@@ -2339,6 +2615,115 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   background: var(--bg); color: var(--fg);
 }
 .ct-btn-ghost:hover { border-color: var(--border); background: var(--surface); }
+.ct-detail-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.ct-meta-chip {
+  height: 22px; padding: 0 8px; border-radius: 6px;
+  border: 1px solid rgba(217, 222, 231, 0.8); background: var(--surface);
+  display: inline-flex; align-items: center;
+  font-family: var(--font-mono); font-size: 10.5px; color: var(--fg-2);
+  white-space: nowrap;
+}
+.ct-card {
+  margin-top: 16px;
+  border: 1px solid rgba(217, 222, 231, 0.75);
+  border-radius: 12px; background: var(--surface);
+  overflow: hidden;
+}
+.ct-card-head {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(217, 222, 231, 0.55);
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.ct-card-head h3 { margin: 0; font-size: 13px; font-weight: 650; letter-spacing: -0.01em; }
+.ct-card-head p {
+  margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.45;
+  flex: 1 1 100%; order: 3;
+}
+.ct-card-head .ct-seg { margin-left: auto; }
+.ct-card-body { padding: 14px 16px; }
+.ct-rows { display: flex; flex-direction: column; }
+.ct-row {
+  display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center;
+  padding: 11px 16px;
+  border-bottom: 1px solid rgba(217, 222, 231, 0.4);
+}
+.ct-row:last-child { border-bottom: none; }
+.ct-row-label { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ct-row-label span { font-size: 12.5px; font-weight: 550; color: var(--fg); }
+.ct-row-label em { font-style: normal; font-size: 11px; color: var(--muted); line-height: 1.4; }
+.ct-row-control { display: flex; align-items: center; gap: 8px; justify-self: end; }
+.ct-input {
+  min-height: 32px; padding: 6px 10px;
+  border-radius: 8px; border: 1px solid rgba(217, 222, 231, 0.9);
+  background: var(--bg); color: var(--fg); font-size: 12.5px;
+}
+.ct-input:focus {
+  outline: none; border-color: color-mix(in oklab, var(--accent), transparent 40%);
+  box-shadow: var(--focus-ring);
+}
+.ct-input-sm { min-width: 168px; }
+.ct-input-num { width: 84px; text-align: right; font-family: var(--font-mono); }
+.ct-switch {
+  width: 38px; height: 22px; border-radius: 999px; padding: 2px;
+  border: 1px solid rgba(217, 222, 231, 0.9); background: var(--bg);
+  display: inline-flex; align-items: center; cursor: pointer;
+  transition: background var(--motion-fast), border-color var(--motion-fast);
+}
+.ct-switch-knob {
+  width: 16px; height: 16px; border-radius: 50%; background: var(--muted);
+  transition: transform var(--motion-fast) var(--ease-standard), background var(--motion-fast);
+}
+.ct-switch.is-on { background: var(--accent); border-color: var(--accent); }
+.ct-switch.is-on .ct-switch-knob { transform: translateX(16px); background: #fff; }
+.ct-seg-sm .ct-seg-btn { height: 24px; padding: 0 9px; font-size: 11px; }
+.ct-hn-list { display: flex; flex-direction: column; }
+.ct-hn { border-bottom: 1px solid rgba(217, 222, 231, 0.4); }
+.ct-hn:last-child { border-bottom: none; }
+.ct-hn-head { display: flex; align-items: center; gap: 8px; padding: 11px 16px; }
+.ct-hn-name { font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; color: var(--fg); }
+.ct-hn:not(.is-on) .ct-hn-name { color: var(--muted); }
+.ct-hn-badge {
+  height: 19px; padding: 0 7px; border-radius: 5px;
+  background: color-mix(in oklab, var(--accent), transparent 88%);
+  color: var(--accent); font-size: 10.5px; font-weight: 600;
+  display: inline-flex; align-items: center;
+}
+.ct-hn-setdef {
+  height: 19px; padding: 0 7px; border-radius: 5px;
+  border: 1px solid transparent; background: transparent;
+  color: var(--muted); font-size: 10.5px; cursor: pointer;
+}
+.ct-hn-setdef:hover { color: var(--accent); border-color: color-mix(in oklab, var(--accent), transparent 60%); }
+.ct-hn-spacer { flex: 1; }
+.ct-hn-body { padding: 0 0 4px; background: rgba(0, 0, 0, 0.012); }
+.ct-hn-body .ct-row { padding: 9px 16px 9px 28px; border-bottom: none; }
+.ct-skill-list { display: flex; flex-direction: column; }
+.ct-skill { border-bottom: 1px solid rgba(217, 222, 231, 0.4); }
+.ct-skill:last-child { border-bottom: none; }
+.ct-skill-head {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 16px 11px 12px; cursor: pointer;
+}
+.ct-skill-head:hover { background: rgba(0, 0, 0, 0.015); }
+.ct-skill-caret {
+  width: 14px; height: 14px; flex-shrink: 0; color: var(--muted);
+  transition: transform var(--motion-fast) var(--ease-standard);
+}
+.ct-skill.is-open .ct-skill-caret { transform: rotate(90deg); }
+.ct-skill-titles { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ct-skill-name { font-size: 12.5px; font-weight: 600; color: var(--fg); }
+.ct-skill:not(.is-on) .ct-skill-name { color: var(--fg-2); }
+.ct-skill-desc {
+  font-size: 11.5px; color: var(--muted); line-height: 1.4;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.ct-skill-detail {
+  padding: 2px 16px 13px 36px;
+  font-size: 11.5px; color: var(--fg-2); line-height: 1.6;
+}
+.ct-prompt-foot {
+  margin-top: 8px; font-size: 11px; color: var(--muted);
+}
 .ct-section {
   margin-top: 22px;
   padding-top: 18px;
@@ -2371,6 +2756,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   width: 6px; height: 6px; border-radius: 50%; background: var(--border);
 }
 .ct-cli-chip.is-on .dot { background: var(--accent); }
+.ct-prompt[readonly] { color: var(--fg-2); background: rgba(0, 0, 0, 0.02); }
 .ct-field-row {
   display: grid; grid-template-columns: 88px 1fr; gap: 10px; align-items: center;
   margin-bottom: 10px;
@@ -2449,7 +2835,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 }
 .ct-wf-node:hover {
   border-color: color-mix(in oklab, var(--accent), transparent 50%);
-  box-shadow: 0 2px 8px rgba(22, 119, 255, 0.08);
+  box-shadow: 0 2px 8px color-mix(in oklab, var(--accent), transparent 92%);
 }
 .ct-wf-node.is-trigger {
   width: 120px;
@@ -2570,6 +2956,80 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   border-left: 6px solid var(--border);
   transform: translateY(-50%);
 }
+/* workflow palette + drop zones (drag-only editing) */
+.ct-wf-palette {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
+}
+.ct-wf-chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  height: 32px; padding: 0 12px 0 6px; border-radius: 999px;
+  border: 1px solid rgba(217, 222, 231, 0.8);
+  background: var(--surface); color: var(--fg-2);
+  font-size: 12px; font-weight: 550; cursor: grab;
+  transition: border-color var(--motion-fast), color var(--motion-fast);
+}
+.ct-wf-chip:hover { color: var(--accent); border-color: color-mix(in oklab, var(--accent), transparent 55%); }
+.ct-wf-chip:active { cursor: grabbing; }
+.ct-wf-node-cli[role="button"] { cursor: pointer; }
+.ct-wf-node-cli[role="button"]:hover { color: var(--accent); }
+.ct-wf-chip-av {
+  width: 20px; height: 20px; border-radius: 50%;
+  display: grid; place-items: center; color: #fff; font-size: 9px; font-weight: 700;
+}
+.ct-wf-drop {
+  flex-shrink: 0; z-index: 1;
+  width: 168px; min-height: 84px; border-radius: 12px;
+  border: 1.5px dashed var(--border);
+  display: grid; place-items: center;
+  font-size: 11px; color: var(--muted);
+}
+.ct-wf-drop.is-drop-target,
+.ct-wf-node-wrap.is-drop-target {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent), transparent 85%);
+  border-radius: 12px;
+}
+.ct-wf-node[draggable="true"] { cursor: grab; }
+.ct-wf-node.is-dragging { opacity: 0.4; }
+.ct-wf-node-del {
+  position: absolute; top: -7px; right: -7px; z-index: 3;
+  width: 18px; height: 18px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); font-size: 12px; line-height: 1;
+  display: grid; place-items: center; cursor: pointer;
+  opacity: 0; transition: opacity var(--motion-fast), color var(--motion-fast);
+}
+.ct-wf-node:hover .ct-wf-node-del { opacity: 1; }
+.ct-wf-node-del:hover { color: var(--danger); border-color: var(--danger); }
+/* profile / pyagent settings */
+.ct-profile-row { display: flex; align-items: flex-start; gap: 16px; }
+.ct-profile-fields { flex: 1; min-width: 0; }
+.ct-avatar-edit {
+  position: relative; width: 56px; height: 56px; border-radius: 16px; border: none;
+  display: grid; place-items: center; color: #fff; font-size: 15px; font-weight: 700;
+  cursor: pointer; flex-shrink: 0;
+}
+.ct-avatar-edit-hint {
+  position: absolute; inset: auto 0 0 0; height: 18px;
+  background: rgba(0, 0, 0, 0.35); border-radius: 0 0 16px 16px;
+  font-size: 10px; font-weight: 500; display: grid; place-items: center;
+  opacity: 0; transition: opacity var(--motion-fast);
+}
+.ct-avatar-edit:hover .ct-avatar-edit-hint { opacity: 1; }
+.ct-seg { display: inline-flex; gap: 3px; padding: 3px; border-radius: 999px; background: var(--surface-warm, #f4f5f7); }
+.ct-seg-btn {
+  height: 26px; padding: 0 14px; border: none; border-radius: 999px;
+  background: transparent; color: var(--muted);
+  font-size: 12px; font-weight: 550; cursor: pointer;
+  transition: background var(--motion-fast), color var(--motion-fast);
+}
+.ct-seg-btn.is-on { background: var(--bg); color: var(--accent); box-shadow: var(--elev-soft-sm); }
+.ct-prompt {
+  width: 100%; border-radius: 10px; border: 1px solid var(--border);
+  padding: 10px 12px; font: inherit; font-size: 12.5px; line-height: 1.6;
+  color: var(--fg); background: var(--surface); resize: vertical;
+}
+.ct-prompt:focus { outline: none; border-color: color-mix(in oklab, var(--accent), transparent 50%); }
 .ct-wf-empty {
   padding: 36px 24px;
   font-size: 12px;
@@ -2625,14 +3085,14 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 }
 
 @media (max-width: 1100px) {
-  :root { --harness-w: 340px; }
+  :root { --harness-w: 340px; --list-w: 268px; }
   .chat-header-actions { max-width: 46%; }
+  .chat-split.harness-open { grid-template-columns: minmax(340px, 1fr) minmax(0, var(--harness-w)); }
   .chat-split.workspace-open { grid-template-columns: minmax(220px, 0.65fr) 1fr; }
   .ws-board { grid-template-columns: 1fr; }
   .pm-layout { grid-template-columns: 220px 1fr; }
   .pm-layout.has-detail { grid-template-columns: 200px 1fr 260px; }
-  .pm-board { grid-template-columns: repeat(6, minmax(160px, 1fr)); }
-  .docs-layout { grid-template-columns: 200px 1fr; }
+  .pm-board { grid-template-columns: repeat(6, minmax(210px, 1fr)); }
   .docs-row { grid-template-columns: 1fr 80px 90px 28px; }
   .docs-article { padding: 28px 28px 48px; }
   .drive-layout { grid-template-columns: 200px 1fr; }
@@ -2640,6 +3100,12 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   .drive-search { width: 180px; }
   .ct-layout { grid-template-columns: 260px 1fr; }
   .ct-detail { padding: 20px 20px 28px; }
+}
+/* 窗口再窄：先折叠消息列表，保住对话 + 终端两栏 */
+@media (max-width: 1000px) {
+  .app-body { grid-template-columns: var(--rail-w) 1fr; }
+  .app-body .chat-list { display: none; }
+  .chat-split.harness-open { grid-template-columns: minmax(320px, 1fr) minmax(0, 320px); }
 }
 @media (max-width: 900px) {
   .app-shell { padding: 0; }
@@ -2656,9 +3122,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   .pm-layout.has-detail { grid-template-columns: 1fr; }
   .pm-sidebar { max-height: 160px; border-right: none; border-bottom: 1px solid rgba(217, 222, 231, 0.5); }
   .pm-detail { width: 100%; border-left: none; border-top: 1px solid rgba(217, 222, 231, 0.5); max-height: 40vh; }
-  .pm-board { grid-template-columns: repeat(3, minmax(150px, 1fr)); }
-  .docs-layout { grid-template-columns: 1fr; }
-  .docs-side { max-height: 200px; border-right: none; border-bottom: 1px solid rgba(217, 222, 231, 0.5); }
+  .pm-board { grid-template-columns: repeat(3, minmax(200px, 1fr)); }
   .docs-row { grid-template-columns: 1fr 72px; }
   .docs-row-owner, .docs-row-more { display: none; }
   .docs-article { padding: 20px 16px 40px; border-left: none; border-right: none; }
@@ -2714,14 +3178,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
           <div class="list-head">
             <div class="list-head-row">
               <h1 data-od-id="list-title">消息</h1>
-              <div class="list-actions">
-                <button type="button" class="icon-btn" data-od-id="btn-filter" aria-label="筛选" title="筛选">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
-                </button>
-                <button type="button" class="icon-btn" data-od-id="btn-new-chat" aria-label="新建会话" title="新建会话">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
-                </button>
-              </div>
             </div>
             <div class="search-wrap">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
@@ -2747,8 +3203,13 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
                   <p class="chat-header-sub" id="chat-sub" data-od-id="chat-sub"></p>
                 </div>
                 <div class="chat-header-actions" data-od-id="path-0-0-1-2-0-0-0-1">
-                  <div class="header-harness-stack" id="header-harness-stack" data-od-id="header-project-stack" aria-label="当前会话 Harness"></div>
-                  <button type="button" class="btn-header-collab" id="btn-header-collab" data-od-id="btn-more" aria-label="协同办公" title="协同办公" aria-pressed="false">协同办公</button>
+                  <div class="header-cli-tags" id="header-cli-tags" data-od-id="header-cli-tags" aria-label="当前 Harness CLI"></div>
+                  <div class="collab-wrap" data-od-id="collab-wrap">
+                    <button type="button" class="btn-header-collab" id="btn-header-collab" data-od-id="btn-more" aria-label="协同办公" aria-pressed="false" aria-describedby="collab-tip">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="4.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="12.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="12.5" width="7" height="7" rx="1.5"/></svg>
+                    </button>
+                    <div class="collab-tip" id="collab-tip" role="tooltip" data-od-id="collab-tip">协同办公</div>
+                  </div>
                 </div>
               </header>
               <div class="msg-scroll" id="msg-scroll" data-od-id="msg-scroll" aria-live="polite"></div>
@@ -2770,7 +3231,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
                   </div>
                   <textarea id="composer-input" class="composer-input" data-od-id="composer-input" rows="2" placeholder="给 Agent 发消息，Enter 发送 · Shift+Enter 换行"></textarea>
                   <div class="composer-footer">
-                    <span class="composer-hint" data-od-id="composer-hint">点 harness 直接打开命令行</span>
                     <div class="composer-actions">
                       <button type="button" class="btn-send" id="btn-send" data-od-id="btn-send" disabled>
                         发送
@@ -2784,7 +3244,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
             <aside class="harness-panel" id="harness-panel" data-od-id="harness-panel" aria-label="CLI 终端" hidden>
               <div class="harness-panel-head">
                 <div class="harness-panel-head-row">
-                  <h3 id="panel-title">CLI</h3>
+                  <div class="harness-panel-ident">
+                    <h3 id="panel-title">CLI</h3>
+                    <span class="panel-cli-tag" id="panel-cli-tag">Harness CLI</span>
+                  </div>
                   <button type="button" class="icon-btn" id="btn-close-harness" data-od-id="btn-close-harness" aria-label="关闭终端" title="关闭">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
                   </button>
@@ -2882,22 +3345,43 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
               <div class="pm-side-head">
                 <h1 data-od-id="pm-title">项目</h1>
                 <span class="pm-side-meta" id="pm-side-meta">0</span>
+                <button type="button" class="icon-btn" id="btn-pm-new-project" data-od-id="btn-pm-new-project" aria-label="新建项目" title="新建项目">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
               </div>
+              <button type="button" class="pm-proj pm-proj-all" id="pm-proj-all" data-od-id="pm-proj-all">
+                <div class="pm-proj-top">
+                  <span class="pm-proj-icon" style="background:var(--fg)" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3.5" y="4.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="4.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="12.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="12.5" width="7" height="7" rx="1.5"/></svg>
+                  </span>
+                  <span class="pm-proj-name">全部项目</span>
+                </div>
+              </button>
               <div class="pm-proj-list" id="pm-proj-list" data-od-id="pm-proj-list" role="listbox" aria-label="项目"></div>
             </aside>
             <div class="pm-main" id="pm-main" data-od-id="pm-main">
               <header class="pm-main-head" id="pm-main-head" data-od-id="pm-main-head" hidden>
                 <div class="pm-main-title-row">
                   <h2 id="pm-main-title">—</h2>
-                  <span class="pm-proj-status" id="pm-main-status">—</span>
-                  <button type="button" class="pm-btn pm-btn-primary pm-new-issue" id="btn-pm-new-issue" data-od-id="btn-pm-new-issue" aria-label="新增 Issue" title="新增 Issue">
+                  <button type="button" class="pm-btn pm-btn-primary pm-new-issue" id="btn-pm-new-issue" data-od-id="btn-pm-new-issue" aria-label="新建" title="新建 Task / Issue">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-                    新增 Issue
+                    新建
                   </button>
                 </div>
-                <p class="pm-main-desc" id="pm-main-desc"></p>
-                <div class="pm-main-meta" id="pm-main-meta"></div>
               </header>
+              <div class="pm-toolbar" id="pm-toolbar" data-od-id="pm-toolbar" hidden>
+                <div class="pm-seg" data-od-id="pm-seg">
+                  <button type="button" class="pm-seg-btn is-on" data-pm-scope="all" data-od-id="pm-scope-all">全部</button>
+                  <button type="button" class="pm-seg-btn" data-pm-scope="human" data-od-id="pm-scope-human">成员</button>
+                  <button type="button" class="pm-seg-btn" data-pm-scope="agent" data-od-id="pm-scope-agent">智能体</button>
+                </div>
+                <div class="pm-toolbar-right">
+                  <span class="pm-live-chip" id="pm-live-chip">0 个智能体工作中</span>
+                  <button type="button" class="pm-tool-btn" data-od-id="pm-tool-filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16l-6 7v5l-4 2v-7L4 6z"/></svg>筛选</button>
+                  <button type="button" class="pm-tool-btn" data-od-id="pm-tool-display"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h7"/></svg>显示</button>
+                  <button type="button" class="pm-tool-btn is-on" data-od-id="pm-tool-board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="5" height="14" rx="1"/><rect x="11" y="5" width="5" height="14" rx="1"/><rect x="18" y="5" width="2" height="14" rx="1"/></svg>看板</button>
+                </div>
+              </div>
               <div class="pm-board-wrap" id="pm-board-wrap">
                 <div class="pm-board" id="pm-board" data-od-id="pm-board" hidden></div>
               </div>
@@ -2912,55 +3396,104 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
               <div class="pm-detail-body" id="pm-detail-body"></div>
             </aside>
           </div>
+          <div class="pm-modal-overlay" id="pj-modal-overlay" hidden>
+            <div class="pm-modal" role="dialog" aria-modal="true" aria-label="新建项目" data-od-id="pj-modal">
+              <div class="pm-modal-head">
+                <span class="pm-modal-crumb">项目</span>
+                <span class="pm-modal-crumb-sep" aria-hidden="true">›</span>
+                <span class="pm-modal-crumb is-strong">新建项目</span>
+                <button type="button" class="pm-modal-close" id="pj-modal-close" aria-label="关闭">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                </button>
+              </div>
+              <div class="pm-modal-body">
+                <input class="pm-modal-title" id="pj-name" type="text" maxlength="60" placeholder="项目名称" autocomplete="off" />
+                <div class="st-auth-tabs" id="pj-src-tabs">
+                  <button type="button" class="pm-chip is-on" data-pj-src="local">本地目录</button>
+                  <button type="button" class="pm-chip" data-pj-src="github">GitHub 仓库</button>
+                </div>
+                <div id="pj-src-pane"></div>
+              </div>
+              <div class="pm-modal-foot">
+                <span class="pm-form-error" id="pj-error" aria-live="polite"></span>
+                <button type="button" class="pm-btn" id="pj-cancel">取消</button>
+                <button type="button" class="pm-btn pm-btn-primary" id="pj-submit">创建项目</button>
+              </div>
+            </div>
+          </div>
+          <div class="pm-modal-overlay" id="pm-modal-overlay" hidden>
+            <div class="pm-modal" role="dialog" aria-modal="true" aria-label="新建工作项" data-od-id="pm-modal">
+              <div class="pm-modal-head">
+                <span class="pm-modal-crumb" id="pm-modal-crumb">项目</span>
+                <span class="pm-modal-crumb-sep" aria-hidden="true">›</span>
+                <span class="pm-modal-crumb is-strong" id="pm-modal-kind">新建 Task</span>
+                <button type="button" class="pm-modal-close" id="pm-modal-close" aria-label="关闭">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                </button>
+              </div>
+              <div class="pm-modal-body">
+                <input class="pm-modal-title" id="pm-new-title" data-od-id="pm-new-title" type="text" maxlength="120" placeholder="Issue 标题" autocomplete="off" />
+                <textarea class="pm-modal-desc" id="pm-new-desc" data-od-id="pm-new-desc" rows="3" placeholder="添加描述…"></textarea>
+                <div class="pm-modal-chips" id="pm-modal-chips"></div>
+              </div>
+              <div class="pm-modal-foot">
+                <span class="pm-form-error" id="pm-new-error" aria-live="polite"></span>
+                <button type="button" class="pm-btn" id="pm-modal-cancel">取消</button>
+                <button type="button" class="pm-btn pm-btn-primary" id="pm-modal-submit" data-od-id="pm-submit-new-issue">创建 Issue</button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="settings-view" id="settings-view" data-od-id="settings-view" aria-label="设置" hidden>
+          <aside class="st-side" data-od-id="st-side" aria-label="设置导航">
+            <div class="st-side-head"><h1>设置</h1></div>
+            <nav class="st-nav" id="st-nav">
+              <span class="st-nav-group">工作区</span>
+              <button type="button" class="st-nav-item is-active" data-st-tab="models" data-od-id="st-nav-models">模型授权</button>
+              <button type="button" class="st-nav-item" data-st-tab="clis" data-od-id="st-nav-clis">Harness CLI</button>
+              <button type="button" class="st-nav-item" data-st-tab="agents" data-od-id="st-nav-agents">智能体</button>
+              <button type="button" class="st-nav-item" data-st-tab="ext" data-od-id="st-nav-ext">技能与扩展</button>
+              <button type="button" class="st-nav-item" data-st-tab="usage" data-od-id="st-nav-usage">用量</button>
+            </nav>
+          </aside>
+          <div class="st-main" id="st-main" data-od-id="st-main"></div>
+          <div class="pm-modal-overlay" id="st-modal-overlay" hidden>
+            <div class="pm-modal" role="dialog" aria-modal="true" aria-label="设置弹窗" data-od-id="st-modal">
+              <div class="pm-modal-head">
+                <span class="pm-modal-crumb" id="st-modal-crumb">设置</span>
+                <span class="pm-modal-crumb-sep" aria-hidden="true">›</span>
+                <span class="pm-modal-crumb is-strong" id="st-modal-title">连接</span>
+                <button type="button" class="pm-modal-close" id="st-modal-close" aria-label="关闭">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                </button>
+              </div>
+              <div class="pm-modal-body" id="st-modal-body"></div>
+              <div class="pm-modal-foot">
+                <span class="pm-form-error" id="st-modal-error" aria-live="polite"></span>
+                <button type="button" class="pm-btn" id="st-modal-cancel">取消</button>
+                <button type="button" class="pm-btn pm-btn-primary" id="st-modal-submit">确认</button>
+              </div>
+            </div>
+          </div>
         </section>
         <section class="docs-view" id="docs-view" data-od-id="docs-view" aria-label="文档" hidden>
           <div class="docs-layout" id="docs-layout" data-od-id="docs-layout">
-            <aside class="docs-side" data-od-id="docs-side" aria-label="文档导航">
-              <div class="docs-side-brand">
-                <span class="docs-logo" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4h7l4 4v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v4h4"/></svg>
-                </span>
-                <div class="docs-side-brand-text">
-                  <strong>OpenWork 文档</strong>
-                  <span>团队协作空间</span>
-                </div>
-              </div>
-              <div class="docs-side-actions">
-                <button type="button" class="docs-btn-new" data-od-id="docs-btn-new" id="docs-btn-new">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-                  新建
-                </button>
-                <button type="button" class="docs-btn-upload" data-od-id="docs-btn-upload" id="docs-btn-upload">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V6M8 10l4-4 4 4M5 18h14"/></svg>
-                  上传
-                </button>
-              </div>
-              <nav class="docs-nav" data-od-id="docs-nav" aria-label="文档分区">
-                <button type="button" class="docs-nav-item is-active" data-docs-nav="home" data-od-id="docs-nav-home">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5z"/></svg>
-                  首页
-                </button>
-                <button type="button" class="docs-nav-item" data-docs-nav="mine" data-od-id="docs-nav-mine">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4h7l4 4v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v4h4"/></svg>
-                  我的文档
-                </button>
-                <button type="button" class="docs-nav-item" data-docs-nav="team" data-od-id="docs-nav-team">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7z"/><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7"/></svg>
-                  团队文件
-                </button>
-                <button type="button" class="docs-nav-item" data-docs-nav="wiki" data-od-id="docs-nav-wiki">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5.5A1.5 1.5 0 0 1 6.5 4H12v16H6.5A1.5 1.5 0 0 1 5 18.5v-13z"/><path d="M12 4h5.5A1.5 1.5 0 0 1 19 5.5v13a1.5 1.5 0 0 1-1.5 1.5H12"/></svg>
-                  知识库
-                </button>
-              </nav>
-            </aside>
             <div class="docs-main" data-od-id="docs-main">
               <div class="docs-main-head">
                 <div class="docs-search-row">
+                  <h1 class="docs-title">文档</h1>
                   <div class="docs-search">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
                     <input type="search" id="docs-search" data-od-id="docs-search" placeholder="搜索文档" autocomplete="off" />
                   </div>
+                  <button type="button" class="docs-btn-upload" data-od-id="docs-btn-upload" id="docs-btn-upload">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V6M8 10l4-4 4 4M5 18h14"/></svg>
+                    上传
+                  </button>
+                  <button type="button" class="docs-btn-new" data-od-id="docs-btn-new" id="docs-btn-new">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                    新建
+                  </button>
                 </div>
                 <div class="docs-tabs" role="tablist" data-od-id="docs-tabs">
                   <button type="button" class="docs-tab is-active" data-docs-tab="recent" role="tab" aria-selected="true">最近</button>
@@ -3140,19 +3673,55 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 (function () {
   const STATE_LABEL = { running: "运行中", waiting: "等待确认", idle: "空闲", done: "已完成", error: "出错" };
   const STATE_RANK = { error: 5, running: 4, waiting: 3, done: 2, idle: 1 };
-  const ME = { id: "me", name: "我", short: "我", color: "#1677ff" };
+  const ME = { id: "me", name: "我", short: "我", color: "#1f2329" };
 
   /* 人还是 Agent；每人可同时调用多个 CLI harness */
   const HARNESS_CATALOG = ["Claude Code", "Codex", "Kimi CLI", "OpenCode", "Qoder CLI"];
-  const AGENT_COLORS = ["#1677ff", "#0f172a", "#4b5563", "#6b7280", "#111111"];
+  const AGENT_COLORS = ["#3370ff", "#00a5c0", "#ff8800", "#34c724", "#1f2329"];
 
   const agents = {
-    zhouke: { id: "zhouke", name: "周可", short: "周可", color: "#1677ff", role: "前端 · 实现", title: "高级工程师", configuredClis: ["Claude Code", "Codex"] },
-    linyu: { id: "linyu", name: "林屿", short: "林屿", color: "#0f172a", role: "后端 · 评审", title: "技术负责人", configuredClis: ["Kimi CLI", "OpenCode"] },
-    chenmo: { id: "chenmo", name: "陈默", short: "陈默", color: "#4b5563", role: "平台工程", title: "SRE", configuredClis: ["Qoder CLI"] },
-    suwan: { id: "suwan", name: "苏晚", short: "苏晚", color: "#6b7280", role: "设计系统", title: "设计师", configuredClis: ["Claude Code", "Kimi CLI", "Qoder CLI"] },
-    product: { id: "product", name: "产品协作群", short: "产品", color: "#111111", role: "群聊 · 5 人", title: "协作群", configuredClis: ["OpenCode"] },
+    zhouke: { id: "zhouke", name: "周可", short: "周可", color: "#3370ff", role: "前端 · 实现", title: "高级工程师", configuredClis: ["Claude Code", "Codex"] },
+    linyu: { id: "linyu", name: "林屿", short: "林屿", color: "#00a5c0", role: "后端 · 评审", title: "技术负责人", configuredClis: ["Kimi CLI", "OpenCode"] },
+    chenmo: { id: "chenmo", name: "陈默", short: "陈默", color: "#34c724", role: "平台工程", title: "SRE", configuredClis: ["Qoder CLI"] },
+    suwan: { id: "suwan", name: "苏晚", short: "苏晚", color: "#ff8800", role: "设计系统", title: "设计师", configuredClis: ["Claude Code", "Kimi CLI", "Qoder CLI"] },
+    product: { id: "product", name: "产品协作群", short: "产品", color: "#1f2329", role: "群聊 · 5 人", title: "协作群", configuredClis: ["OpenCode"] },
   };
+  const MODEL_CATALOG = ["Claude Sonnet 4.5", "Claude Opus 4.1", "GPT-5.1", "Kimi K2"];
+  const THINKING_LEVELS = ["off", "low", "medium", "high"];
+  const THINKING_LABEL = { off: "关闭", low: "低", medium: "中", high: "高" };
+  const SKILL_CATALOG = [
+    { id: "代码评审", desc: "按团队规范审查 diff，标注风险等级并给出修改建议", detail: "读取 PR diff 与关联文件，按「阻塞 / 建议 / 提示」三级输出评审意见；命中阻塞项时会挂起工作流等人工确认。默认规范来自仓库根目录 CODE_REVIEW.md。" },
+    { id: "单元测试", desc: "为改动文件自动补齐测试并跑通", detail: "识别本次改动的函数与分支，生成或更新对应测试用例，本地跑通后才提交；失败时附最小复现。" },
+    { id: "文档撰写", desc: "从代码与对话中沉淀 README / 变更说明", detail: "追踪接口变更，自动更新 README、CHANGELOG 与使用示例，保持中英文术语一致。" },
+    { id: "数据分析", desc: "拉取日志与指标，输出结论先行的分析报告", detail: "支持 SQL / 日志查询，自动生成图表与异常标注；只读权限，不会触碰线上数据。" },
+    { id: "设计走查", desc: "对照设计稿检查实现还原度", detail: "比对组件尺寸、间距、色值与交互态，输出带截图的差异清单，按严重度排序。" },
+    { id: "发布运维", desc: "编排发布清单，监控发布后指标", detail: "生成发布 checklist，执行需要人工确认的步骤时挂起；发布后 30 分钟内监控错误率并自动回报。" },
+  ];
+  const SKILL_IDS = SKILL_CATALOG.map((s) => s.id);
+  Object.keys(agents).forEach((k, i) => {
+    const a = agents[k];
+    a.model = a.model || MODEL_CATALOG[i % MODEL_CATALOG.length];
+    a.thinking = a.thinking || "medium";
+    a.systemPrompt = a.systemPrompt || "你是 " + a.name + "，" + (a.role || "团队成员") + "。保持简洁，直接给结论与可执行的改动。";
+    a.skills = a.skills || SKILL_IDS.slice(0, 2);
+    /* PyAgent 运行时参数（含默认值，用户可选择性覆盖） */
+    a.rt = Object.assign({
+      promptMode: "default",
+      permMode: "acceptEdits",
+      writeScope: "workspace",
+      execApproval: "allowlist",
+      network: true,
+      gitPush: false,
+    }, a.rt || {});
+    a.defaultCli = a.defaultCli || (a.configuredClis && a.configuredClis[0]) || HARNESS_CATALOG[0];
+    a.harnessCfg = a.harnessCfg || {};
+    (a.configuredClis || []).forEach((cli) => {
+      a.harnessCfg[cli] = Object.assign({ model: a.model, thinking: a.thinking }, a.harnessCfg[cli] || {});
+    });
+  });
+  const WRITE_SCOPE = [["readonly", "只读"], ["workspace", "工作区可写"], ["full", "全仓库可写"]];
+  const EXEC_APPROVAL = [["ask", "每次确认"], ["allowlist", "白名单自动"], ["auto", "全自动"]];
+  const PERM_MODE = [["plan", "仅规划 · 不改动"], ["ask", "逐步确认"], ["acceptEdits", "自动接受编辑"], ["full", "完全自动"]];
 
   /* 小队：多 Agent 工作流；入口同步出现在消息列表 */
   let teams = [
@@ -3160,7 +3729,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
       id: "team-review",
       name: "PR 评审小队",
       short: "评审",
-      color: "#1677ff",
+      color: "#3370ff",
       description: "长 PR 风险评审 → 修复 → 文档验收，一键启动多 Agent 接力。",
       members: [
         { agentId: "linyu", role: "评审" },
@@ -3208,13 +3777,53 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     { id: "blocked", label: "已阻塞" },
   ];
   const PRIO_LABEL = { urgent: "紧急", high: "高", medium: "中", low: "低", none: "—" };
+  /** 列头状态图标（Multica 风格） */
+  function statusColIcon(id) {
+    const cls = `pm-col-ico is-${id}`;
+    if (id === "done") {
+      return `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    }
+    if (id === "backlog") {
+      return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>`;
+    }
+    if (id === "in_progress") {
+      return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5" stroke-linecap="round"/></svg>`;
+    }
+    if (id === "in_review") {
+      return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12h6M12.5 9.5 15 12l-2.5 2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    }
+    if (id === "blocked") {
+      return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 15.5l7-7" stroke-linecap="round"/></svg>`;
+    }
+    return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>`;
+  }
+  /** 卡片 ID 前的优先级信号图标 */
+  function prioIcon(prio) {
+    const color = prio === "urgent" ? "var(--danger)" : prio === "high" ? "var(--amber)" : prio === "medium" ? "var(--accent)" : "var(--muted)";
+    if (!prio || prio === "none" || prio === "low") {
+      return `<svg class="pm-issue-prio-ico" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>`;
+    }
+    const bars = prio === "urgent" ? 3 : prio === "high" ? 3 : 2;
+    let d = `<rect x="3" y="14" width="4" height="7" rx="1" fill="${color}"/>`;
+    d += `<rect x="10" y="10" width="4" height="11" rx="1" fill="${bars >= 2 ? color : "var(--border)"}"/>`;
+    d += `<rect x="17" y="5" width="4" height="16" rx="1" fill="${bars >= 3 ? color : "var(--border)"}"/>`;
+    return `<svg class="pm-issue-prio-ico" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  }
+  /** 演示用的相对更新时间（稳定哈希） */
+  function issueUpdatedLabel(iss) {
+    let h = 0;
+    const s = String(iss.id);
+    for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 97;
+    const hours = 1 + (h % 12);
+    return "更新于 " + hours + " 小时前";
+  }
 
   const projects = [
     {
       id: "p-auth",
-      name: "登录态加固",
-      icon: "登",
-      color: "#1677ff",
+      name: "项目一",
+      icon: "一",
+      color: "#3370ff",
       status: "in_progress",
       priority: "high",
       leadId: "zhouke",
@@ -3222,13 +3831,14 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
       description: "收敛 session 校验链路，消除 refresh 竞态；所有相关任务共享 apps/web 工作目录与验收约定。",
       start: "2026-07-28",
       due: "2026-08-15",
+      srcKind: "local",
       resource: "~/work/openwork/apps/web",
     },
     {
       id: "p-pay",
-      name: "支付链路评审",
-      icon: "付",
-      color: "#0f172a",
+      name: "项目二",
+      icon: "二",
+      color: "#00a5c0",
       status: "in_progress",
       priority: "urgent",
       leadId: "linyu",
@@ -3236,13 +3846,15 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
       description: "对 feature/pay 大 diff 做高风险点评审，输出 webhook 重试语义与边界用例清单。",
       start: "2026-07-20",
       due: "2026-08-08",
-      resource: "~/work/openwork",
+      srcKind: "github",
+      resource: "github.com/openwork/openwork",
+      branch: "main",
     },
     {
       id: "p-ds",
-      name: "设计系统 Q3",
-      icon: "设",
-      color: "#6b7280",
+      name: "项目三",
+      icon: "三",
+      color: "#ff8800",
       status: "planned",
       priority: "medium",
       leadId: "suwan",
@@ -3250,97 +3862,98 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
       description: "Token 与组件库对齐 OpenWork 产品规范；项目描述会进入 Agent 执行上下文。",
       start: "2026-08-10",
       due: "2026-09-30",
+      srcKind: "local",
       resource: "~/work/openwork/packages/ui",
     },
   ];
 
   const issues = [
     {
-      id: "OW-12", projectId: "p-auth", title: "重构登录校验并补单测",
+      id: "TASK-12", type: "task", projectId: "p-auth", title: "重构登录校验并补单测",
       description: "理清 validateSession 调用点，修复 refresh 竞态，补齐核心单测。",
       status: "in_progress", priority: "high",
       assigneeId: "zhouke", assigneeKind: "agent",
       convId: "c1", harnessId: "h-cc",
     },
     {
-      id: "OW-13", projectId: "p-auth", title: "补 types 与错误边界",
+      id: "TASK-13", type: "task", projectId: "p-auth", title: "补 types 与错误边界",
       description: "auth 目录 strict-null 与 ErrorBoundary 落地。",
       status: "in_progress", priority: "medium",
       assigneeId: "zhouke", assigneeKind: "agent",
       convId: "c1", harnessId: "h-codex",
     },
     {
-      id: "OW-14", projectId: "p-auth", title: "登录态失效复现脚本",
+      id: "ISSUE-14", type: "issue", projectId: "p-auth", title: "登录态失效复现脚本",
       description: "编写可重复触发偶发失效的 e2e 脚本，作为验收基线。",
       status: "todo", priority: "medium",
       assigneeId: "zhouke", assigneeKind: "agent",
       convId: "c1", harnessId: null,
     },
     {
-      id: "OW-15", projectId: "p-auth", title: "文档：session 时序图",
+      id: "TASK-15", type: "task", projectId: "p-auth", title: "文档：session 时序图",
       description: "更新内部 wiki 时序与错误码表。",
       status: "backlog", priority: "low",
       assigneeId: null, assigneeKind: null,
       convId: null, harnessId: null,
     },
     {
-      id: "OW-16", projectId: "p-auth", title: "安全评审：token 存储",
+      id: "ISSUE-16", type: "issue", projectId: "p-auth", title: "安全评审：token 存储",
       description: "确认 localStorage / cookie 策略与 CSRF 边界。",
       status: "in_review", priority: "high",
       assigneeId: "linyu", assigneeKind: "agent",
       convId: "c2", harnessId: null,
     },
     {
-      id: "OW-21", projectId: "p-pay", title: "长 PR 评审：main…feature/pay",
+      id: "TASK-21", type: "task", projectId: "p-pay", title: "长 PR 评审：main…feature/pay",
       description: "186 files diff；聚焦 payment webhook 重试语义。",
       status: "in_progress", priority: "urgent",
       assigneeId: "linyu", assigneeKind: "agent",
       convId: "c2", harnessId: "h-kimi",
     },
     {
-      id: "OW-22", projectId: "p-pay", title: "Webhook 幂等用例",
+      id: "TASK-22", type: "task", projectId: "p-pay", title: "Webhook 幂等用例",
       description: "补齐 duplicate delivery / out-of-order 用例。",
       status: "todo", priority: "high",
       assigneeId: "linyu", assigneeKind: "agent",
       convId: "c2", harnessId: null,
     },
     {
-      id: "OW-23", projectId: "p-pay", title: "依赖：对账任务 SLA",
+      id: "ISSUE-23", type: "issue", projectId: "p-pay", title: "依赖：对账任务 SLA",
       description: "等待财务侧确认对账窗口，暂时阻塞。",
       status: "blocked", priority: "medium",
       assigneeId: "chenmo", assigneeKind: "agent",
       convId: "c3", harnessId: null,
     },
     {
-      id: "OW-24", projectId: "p-pay", title: "合并前 checklist",
+      id: "TASK-24", type: "task", projectId: "p-pay", title: "合并前 checklist",
       description: "CI 绿 + 人工确认高风险注释关闭。",
       status: "backlog", priority: "medium",
       assigneeId: null, assigneeKind: null,
       convId: null, harnessId: null,
     },
     {
-      id: "OW-25", projectId: "p-pay", title: "旧回调路径下线方案",
+      id: "TASK-25", type: "task", projectId: "p-pay", title: "旧回调路径下线方案",
       description: "已确认不再需要，从本期范围移出。",
       status: "done", priority: "low",
       assigneeId: "linyu", assigneeKind: "agent",
       convId: "c2", harnessId: null,
     },
     {
-      id: "OW-31", projectId: "p-ds", title: "Ant / Product token 对照表",
+      id: "TASK-31", type: "task", projectId: "p-ds", title: "Ant / Product token 对照表",
       description: "建立语义 token 映射，避免硬编码。",
       status: "todo", priority: "medium",
       assigneeId: "suwan", assigneeKind: "agent",
       convId: "c4", harnessId: null,
     },
     {
-      id: "OW-32", projectId: "p-ds", title: "Button / Input 状态矩阵",
+      id: "TASK-32", type: "task", projectId: "p-ds", title: "Button / Input 状态矩阵",
       description: "hover / focus / disabled / loading 全状态。",
       status: "backlog", priority: "medium",
       assigneeId: "suwan", assigneeKind: "agent",
       convId: "c4", harnessId: null,
     },
     {
-      id: "OW-33", projectId: "p-ds", title: "暗色主题探索（可选）",
+      id: "TASK-33", type: "task", projectId: "p-ds", title: "暗色主题探索（可选）",
       description: "Q3 可选范围，不阻塞主交付。",
       status: "backlog", priority: "low",
       assigneeId: null, assigneeKind: null,
@@ -3737,6 +4350,14 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   let activeIssueId = null;
   /** non-null = detail panel is create-issue form, value is default status */
   let pmCreateStatus = null;
+  /** 展开详情的技能 id */
+  let ctSkillOpen = null;
+  /** 看板范围筛选：all | human | agent */
+  let pmScope = "all";
+  /** 只看智能体正在工作的 issue */
+  let pmWorkingOnly = false;
+  /** 看板是否处于「全部项目」汇总模式 */
+  let pmAllProjects = false;
 
   const elList = document.getElementById("conv-scroll");
   const elMsgs = document.getElementById("msg-scroll");
@@ -3754,7 +4375,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   const elBtnWorkspace = document.getElementById("btn-workspace");
   const elBtnHeaderCollab = document.getElementById("btn-header-collab");
   const elHint = document.querySelector('[data-od-id="composer-hint"]');
-  const elHeaderStack = document.getElementById("header-harness-stack");
+  const elHeaderStack = document.getElementById("header-cli-tags");
   const elTabs = document.getElementById("harness-tabs");
   const elAppBody = document.querySelector(".app-body");
   const elOverview = document.getElementById("harness-overview");
@@ -3817,7 +4438,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
         id: t.id,
         name: t.name,
         short: t.short || t.name.slice(0, 2),
-        color: t.color || "#1677ff",
+        color: t.color || "#3370ff",
         role: "小队 · " + (t.members || []).length + " 人",
         title: "工作流",
         isTeam: true,
@@ -3995,13 +4616,9 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
       const a = agentOf(c.agentId);
       const agg = aggregateStatus(c);
       const hs = harnessesOf(c);
-      const show = hs.slice(0, 4);
-      const more = hs.length > 4 ? `<span class="conv-harness-more">+${hs.length - 4}</span>` : "";
-      const harnessLine = show.length
-        ? `<div class="conv-harness-line" data-od-id="conv-harness-line-${c.id}">
-              <span class="conv-harness-label">Harness</span>
-              <div class="conv-harness-dots" data-od-id="conv-harness-dots-${c.id}" aria-label="Harness 状态">${show.map((h) => harnessDotHtml(h, { cid: c.id, activePanel: isActive && harnessOpen && h.id === activeHarnessId })).join("")}${more}</div>
-            </div>`
+      const cliItems = hs.slice(0, 3).map((h) => `<span class="conv-cli is-${statusClass(h.status)}"><span class="pulse" aria-hidden="true"></span>${escapeHtml(h.cli)}</span>`).join("");
+      const harnessLine = cliItems
+        ? `<div class="conv-harness-line" data-od-id="conv-harness-line-${c.id}">${cliItems}${hs.length > 3 ? `<span class="conv-cli-more">+${hs.length - 3}</span>` : ""}</div>`
         : "";
       const badge = c.unread
         ? `<span class="badge" data-od-id="conv-unread-${c.id}" aria-label="${c.unread} 条未读">${c.unread > 99 ? "99+" : c.unread}</span>`
@@ -4102,17 +4719,14 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
       const flow = (t.workflow || []).map((s) => agentOf(s.agentId).name).join(" → ");
       roleText = flow ? "小队 · " + flow : "小队";
     } else {
-      roleText = [a.role, a.title].filter(Boolean).join(" · ");
+      roleText = a.role || a.title || "";
     }
     const projs = projectsJoinedByConv(c);
-    const projHtml = projs.length
-      ? projs.map((p) =>
-          `<button type="button" class="chat-sub-proj" data-pid="${escapeHtml(p.id)}" data-od-id="chat-sub-proj-${escapeHtml(p.id)}" title="打开项目 · ${escapeHtml(p.name)}" aria-label="打开项目 ${escapeHtml(p.name)}">${escapeHtml(p.name)}</button>`
-        ).join(`<span class="chat-sub-proj-sep" aria-hidden="true">·</span>`)
-      : `<span class="chat-sub-proj-empty">暂无加入项目</span>`;
-    elSub.innerHTML =
-      `<span class="chat-sub-role">${escapeHtml(roleText || "—")}</span>` +
-      `<span class="chat-sub-projects" data-od-id="chat-sub-projects">${projHtml}</span>`;
+    const proj = projs[0] || null;
+    const projHtml = proj
+      ? `<span class="chat-sub-dot" aria-hidden="true">·</span><button type="button" class="chat-sub-proj" data-pid="${escapeHtml(proj.id)}" data-od-id="chat-sub-proj-${escapeHtml(proj.id)}" aria-label="打开项目 ${escapeHtml(proj.name)}">${escapeHtml(proj.name)}</button>`
+      : "";
+    elSub.innerHTML = `<span class="chat-sub-role">${escapeHtml(roleText || "—")}</span>` + projHtml;
     elSub.querySelectorAll(".chat-sub-proj").forEach((btn) => {
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -4133,29 +4747,20 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     if (!elHeaderStack) return;
     const hs = harnessesOf(c);
     if (!hs.length) {
-      elHeaderStack.innerHTML = `<span class="header-harness-empty" data-od-id="header-project-empty">暂无 harness</span>`;
+      elHeaderStack.innerHTML = `<span class="header-cli-empty">无 harness</span>`;
       return;
     }
     const show = hs.slice(0, 2);
-    const more = hs.length > 2
-      ? `<span class="header-harness-more" data-od-id="header-harness-more">+${hs.length - 2}</span>`
-      : "";
+    const more = hs.length > 2 ? `<span class="header-cli-empty">+${hs.length - 2}</span>` : "";
     elHeaderStack.innerHTML = show.map((h) => {
       const st = statusClass(h.status);
       const active = harnessOpen && h.id === activeHarnessId ? " is-active-panel" : "";
       const task = (h.task || "").trim() || (STATE_LABEL[h.status] || h.status || "");
-      return `<button type="button" class="header-harness-pill is-${st}${active}" data-action="open-harness" data-hid="${h.id}" data-od-id="header-harness-${h.id}" title="Harness · ${escapeHtml(h.cli)} · ${escapeHtml(task)}" aria-label="打开 Harness ${escapeHtml(h.cli)}">
-          <span class="header-harness-task">${escapeHtml(task)}</span>
-          <span class="header-harness-name-row">
-            <span class="pulse" aria-hidden="true"></span>
-            <span class="header-harness-name">${escapeHtml(h.cli)}</span>
-          </span>
-        </button>`;
+      return `<button type="button" class="header-cli-tag is-${st}${active}" data-action="open-harness" data-hid="${h.id}" data-od-id="header-cli-${h.id}" title="Harness CLI · ${escapeHtml(h.cli)} · ${escapeHtml(task)}"><span class="pulse" aria-hidden="true"></span>${escapeHtml(h.cli)}</button>`;
     }).join("") + more;
     elHeaderStack.querySelectorAll("[data-action='open-harness']").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const hid = btn.getAttribute("data-hid");
-        selectConv(activeId, { openHarness: true, harnessId: hid });
+        selectConv(activeId, { openHarness: true, harnessId: btn.getAttribute("data-hid") });
       });
     });
   }
@@ -4235,7 +4840,9 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
         renderList();
       });
     });
-    document.getElementById("panel-title").textContent = h.cli;
+    document.getElementById("panel-title").textContent = (h.task || "").trim() || "终端";
+    const tagEl = document.getElementById("panel-cli-tag");
+    if (tagEl) tagEl.textContent = `Harness CLI · ${h.cli}`;
     document.getElementById("panel-cwd").textContent = h.cwd || "—";
     document.getElementById("panel-live").style.display =
       h.status === "running" || h.status === "waiting" ? "inline-flex" : "none";
@@ -4534,9 +5141,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     overviewHarnessId = harnessId;
     const c = conversations.find((x) => x.id === convId);
     if (c) overviewAgentId = c.agentId;
-    elOverview.classList.add("is-term-focus");
-    elAppBody.classList.add("is-term-focus");
-    elHovSplit.classList.add("has-term-mobile");
     renderOverviewTerm();
     renderOverviewTree();
   }
@@ -4616,14 +5220,24 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
         g.harnesses.some((x) => x.h.id === overviewHarnessId && x.convId === overviewConvId)
       );
       if (!stillLive) {
-        exitTermFocus();
-        return;
+        overviewHarnessOpen = false;
+        overviewHarnessId = null;
+        overviewConvId = null;
       }
+    }
+    /* 默认选中第一个，右侧终端不空置 */
+    if (!overviewHarnessId && groups[0] && groups[0].harnesses[0]) {
+      const first = groups[0].harnesses[0];
+      overviewHarnessOpen = true;
+      overviewConvId = first.convId;
+      overviewHarnessId = first.h.id;
+      overviewAgentId = groups[0].agentId;
+      renderOverviewTerm();
     }
     elHovTree.innerHTML = groups.map((g) => {
       const a = agentOf(g.agentId);
       const rows = g.harnesses.map(({ h, convId }) => {
-        return `<button type="button" class="hov-row is-${statusClass(h.status)}" data-action="view-hov-harness" data-cid="${convId}" data-hid="${h.id}" data-od-id="hov-row-${convId}-${h.id}" title="进入 ${escapeHtml(h.cli)} 终端专注">
+        return `<button type="button" class="hov-row is-${statusClass(h.status)}" data-action="view-hov-harness" data-cid="${convId}" data-hid="${h.id}" data-od-id="hov-row-${convId}-${h.id}" title="切到 ${escapeHtml(h.cli)} 终端">
           <span class="hov-row-dot" aria-hidden="true"></span>
           <span class="hov-row-main">
             <span class="hov-row-cli">${escapeHtml(h.cli)}</span>
@@ -4655,8 +5269,334 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
       renderOverviewTree();
     }
   }
+  /* ── 设置（借鉴 Multica：Runtimes / Agents / Autopilots / Usage） ── */
+  const elSettingsView = document.getElementById("settings-view");
+  const elStMain = document.getElementById("st-main");
+  const elNavSettings = document.querySelector('[data-od-id="nav-settings"]');
+  let stTab = "models";
+  /* 模型授权：Provider + Model，API Key 或 OAuth */
+  const providers = [
+    { id: "pv-anthropic", name: "Anthropic", auth: "oauth", state: "connected", account: "zihuang@openwork.ai", models: ["Claude Sonnet 4.5", "Claude Opus 4.1", "Claude Haiku 4"], enabled: ["Claude Sonnet 4.5", "Claude Opus 4.1"] },
+    { id: "pv-openai", name: "OpenAI", auth: "key", state: "connected", account: "sk-•••• 8f2a", models: ["GPT-5.1", "GPT-5.1 mini", "o4"], enabled: ["GPT-5.1"] },
+    { id: "pv-moonshot", name: "Moonshot", auth: "key", state: "expired", account: "sk-•••• 41cd", models: ["Kimi K2", "Kimi K1.5"], enabled: ["Kimi K2"] },
+    { id: "pv-google", name: "Google", auth: "oauth", state: "disconnected", account: "", models: ["Gemini 3 Pro", "Gemini 3 Flash"], enabled: [] },
+    { id: "pv-custom", name: "自建网关", auth: "key", state: "disconnected", account: "", models: ["任意 OpenAI 兼容模型"], enabled: [] },
+  ];
+  const PROV_STATE = { connected: "已连接", expired: "密钥已过期", disconnected: "未配置" };
+  /* Harness CLI 接入状态 */
+  const cliStatus = [
+    { cli: "Claude Code", version: "v2.1.4", verified: true, connected: true, note: "本地已安装 · 2 个会话运行中" },
+    { cli: "Codex", version: "v0.9.8", verified: true, connected: true, note: "本地已安装 · 空闲" },
+    { cli: "Kimi CLI", version: "v0.6.2", verified: true, connected: false, note: "已安装，待重新登录" },
+    { cli: "OpenCode", version: "v0.4.0", verified: false, connected: false, note: "未验证：缺少模型授权" },
+    { cli: "Qoder CLI", version: "v1.2.0", verified: true, connected: true, note: "本地已安装 · 空闲" },
+    { cli: "Cursor Agent", version: "—", verified: false, connected: false, note: "未检测到，点击安装" },
+  ];
+  /* 扩展：Skills / MCP / Plugin */
+  const extensions = [
+    { id: "ex-review", kind: "skill", name: "code-review", desc: "团队评审规范与风险分级", src: "multica-ai/skills", on: true },
+    { id: "ex-deploy", kind: "skill", name: "deploy-runbook", desc: "发布清单与回滚流程", src: "本地目录", on: true },
+    { id: "ex-figma", kind: "mcp", name: "figma-mcp", desc: "读取设计稿与组件属性", src: "npx figma-mcp", on: true },
+    { id: "ex-pg", kind: "mcp", name: "postgres-mcp", desc: "只读查询生产库快照", src: "stdio · localhost", on: false },
+    { id: "ex-gh", kind: "plugin", name: "github", desc: "PR / Issue 双向同步", src: "官方插件", on: true },
+    { id: "ex-sentry", kind: "plugin", name: "sentry", desc: "异常告警自动建 issue", src: "官方插件", on: false },
+  ];
+  const EXT_KIND = { skill: "Skill", mcp: "MCP", plugin: "Plugin" };
+  const usageData = [
+    { agentId: "zhouke", runs: 42, tokens: 8.6 },
+    { agentId: "linyu", runs: 31, tokens: 6.1 },
+    { agentId: "suwan", runs: 12, tokens: 2.3 },
+    { agentId: "chenmo", runs: 7, tokens: 1.2 },
+  ];
+  function renderSettings() {
+    if (!elStMain) return;
+    document.querySelectorAll("[data-st-tab]").forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-st-tab") === stTab));
+    if (stTab === "models") {
+      const cards = providers.map((pv) => {
+        const modelRows = pv.models.map((m) => {
+          const on = pv.enabled.indexOf(m) >= 0;
+          const usable = pv.state === "connected";
+          return `<div class="st-model-row">
+            <span class="st-model-name">${escapeHtml(m)}</span>
+            ${usable
+              ? `<button type="button" class="ct-switch ${on ? "is-on" : ""}" role="switch" aria-checked="${on}" data-pv="${pv.id}" data-model="${escapeHtml(m)}" aria-label="开启 ${escapeHtml(m)}"><span class="ct-switch-knob"></span></button>`
+              : `<span class="st-model-locked">待授权</span>`}
+          </div>`;
+        }).join("");
+        return `<div class="st-prov" data-od-id="st-prov-${pv.id}">
+          <div class="st-prov-head">
+            <span class="st-prov-mark">${escapeHtml(pv.name.slice(0, 1))}</span>
+            <div class="st-prov-titles">
+              <div class="st-prov-name">${escapeHtml(pv.name)}<span class="st-badge is-${pv.state}">${escapeHtml(PROV_STATE[pv.state])}</span></div>
+              <div class="st-prov-acct">${pv.account ? escapeHtml(pv.account) : (pv.auth === "oauth" ? "使用 OAuth 授权" : "需要 API Key")}</div>
+            </div>
+            ${pv.state === "connected"
+              ? `<button type="button" class="pm-tool-btn" data-pv-act="manage" data-pv="${pv.id}">管理</button>`
+              : `<button type="button" class="pm-btn pm-btn-primary" data-pv-act="connect" data-pv="${pv.id}">${pv.auth === "oauth" ? "OAuth 授权" : "填入 API Key"}</button>`}
+          </div>
+          <div class="st-model-list">${modelRows}</div>
+        </div>`;
+      }).join("");
+      elStMain.innerHTML = `<div class="st-page">
+        <div class="st-page-head"><h2>模型授权</h2><button type="button" class="pm-tool-btn" data-pv-act="add">添加 Provider</button></div>
+        <p class="st-page-sub">给整个工作区的 Agent 授权可用模型。支持 API Key 与 OAuth 两种接入方式；开启的模型才会出现在 Agent 的模型选项里。</p>
+        ${cards}
+      </div>`;
+      elStMain.querySelectorAll("[data-pv][data-model]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const pv = providers.find((x) => x.id === btn.getAttribute("data-pv"));
+          if (!pv) return;
+          const m = btn.getAttribute("data-model");
+          const i = pv.enabled.indexOf(m);
+          if (i >= 0) pv.enabled.splice(i, 1); else pv.enabled.push(m);
+          btn.classList.toggle("is-on", pv.enabled.indexOf(m) >= 0);
+          btn.setAttribute("aria-checked", String(pv.enabled.indexOf(m) >= 0));
+        });
+      });
+      elStMain.querySelectorAll("[data-pv-act]").forEach((btn) => {
+        btn.addEventListener("click", () => openProviderModal(btn.getAttribute("data-pv"), btn.getAttribute("data-pv-act")));
+      });
+    } else if (stTab === "clis") {
+      const rows = cliStatus.map((c) => {
+        const state = c.connected ? "connected" : (c.verified ? "expired" : "disconnected");
+        return `<div class="st-tr st-tr-cli">
+          <span class="st-cell st-cell-mono">${escapeHtml(c.cli)}<span class="st-cell-sub">${escapeHtml(c.note)}</span></span>
+          <span class="st-cell st-cell-mono">${escapeHtml(c.version)}</span>
+          <span class="st-cell"><span class="st-badge is-${c.verified ? "connected" : "disconnected"}">${c.verified ? "已验证" : "未验证"}</span></span>
+          <span class="st-cell"><span class="st-status is-${c.connected ? "online" : "offline"}"><span class="pulse"></span>${c.connected ? "已连接" : "未连接"}</span></span>
+          <button type="button" class="pm-tool-btn">${c.connected ? "重连" : (c.verified ? "登录" : "验证")}</button>
+        </div>`;
+      }).join("");
+      elStMain.innerHTML = `<div class="st-page">
+        <div class="st-page-head"><h2>Harness CLI</h2><button type="button" class="pm-tool-btn">重新检测</button></div>
+        <p class="st-page-sub">平台支持的命令行 Agent。验证通过且连接成功后，才能在 Agent 里选为 Harness。</p>
+        <div class="st-table">
+          <div class="st-tr st-tr-cli is-head"><span>CLI</span><span>版本</span><span>验证</span><span>连接</span><span></span></div>
+          ${rows}
+        </div>
+      </div>`;
+    } else if (stTab === "ext") {
+      const group = (kind) => extensions.filter((e) => e.kind === kind).map((e) =>
+        `<div class="st-tr st-tr-ext">
+          <span class="st-cell">${escapeHtml(e.name)}<span class="st-cell-sub">${escapeHtml(e.desc)}</span></span>
+          <span class="st-cell st-cell-mono">${escapeHtml(e.src)}</span>
+          <button type="button" class="ct-switch ${e.on ? "is-on" : ""}" role="switch" aria-checked="${e.on}" data-ext="${e.id}" aria-label="启用 ${escapeHtml(e.name)}"><span class="ct-switch-knob"></span></button>
+        </div>`
+      ).join("");
+      elStMain.innerHTML = `<div class="st-page">
+        <div class="st-page-head"><h2>技能与扩展</h2><button type="button" class="pm-btn pm-btn-primary" id="st-import">导入</button></div>
+        <p class="st-page-sub">导入 Skill、MCP Server 和 Plugin，开启后工作区内的 Agent 均可调用。</p>
+        ${["skill", "mcp", "plugin"].map((k) => `<h3 class="st-sub-head">${EXT_KIND[k]}</h3><div class="st-table">${group(k)}</div>`).join("")}
+      </div>`;
+      elStMain.querySelectorAll("[data-ext]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const e = extensions.find((x) => x.id === btn.getAttribute("data-ext"));
+          if (!e) return;
+          e.on = !e.on;
+          btn.classList.toggle("is-on", e.on);
+          btn.setAttribute("aria-checked", String(e.on));
+        });
+      });
+      const imp = document.getElementById("st-import");
+      if (imp) imp.addEventListener("click", openImportModal);
+    } else if (stTab === "agents") {
+      const rows = Object.keys(agents).filter((k) => k !== "product").map((k) => {
+        const a = agents[k];
+        return `<div class="st-tr st-tr-agents">
+          <div class="st-agent-cell"><span class="st-agent-av" style="background:${a.color}">${escapeHtml(a.short.slice(0, 1))}</span><span class="st-cell">${escapeHtml(a.name)}<span class="st-cell-sub">${escapeHtml(a.role || "")}</span></span></div>
+          <span class="st-cell st-cell-mono">${escapeHtml(a.defaultCli || "—")}</span>
+          <span class="st-cell st-cell-mono">${escapeHtml(a.model || "—")}</span>
+          <button type="button" class="pm-tool-btn" data-st-agent="${a.id}">配置</button>
+        </div>`;
+      }).join("");
+      elStMain.innerHTML = `<div class="st-page">
+        <div class="st-page-head"><h2>智能体</h2><button type="button" class="pm-btn pm-btn-primary" id="st-new-agent">新建 Agent</button></div>
+        <p class="st-page-sub">工作区内的 Agent。配置模型、Harness 与权限在联系人页完成。</p>
+        <div class="st-table">
+          <div class="st-tr st-tr-agents is-head"><span>名称</span><span>默认 Harness</span><span>模型</span><span></span></div>
+          ${rows}
+        </div>
+      </div>`;
+      elStMain.querySelectorAll("[data-st-agent]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          contactsSel = { type: "agent", id: btn.getAttribute("data-st-agent") };
+          setViewMode("contacts");
+        });
+      });
+      const newBtn = document.getElementById("st-new-agent");
+      if (newBtn) newBtn.addEventListener("click", () => { contactsForm = "agent"; setViewMode("contacts"); });
+    } else if (stTab === "usage") {
+      const totalRuns = usageData.reduce((s, u) => s + u.runs, 0);
+      const totalTokens = usageData.reduce((s, u) => s + u.tokens, 0);
+      const maxTokens = Math.max.apply(null, usageData.map((u) => u.tokens));
+      const rows = usageData.map((u) => {
+        const a = agentOf(u.agentId);
+        return `<div class="st-usage-row">
+          <div class="st-agent-cell"><span class="st-agent-av" style="background:${a.color}">${escapeHtml(a.short.slice(0, 1))}</span><span class="st-cell">${escapeHtml(a.name)}</span></div>
+          <div class="st-usage-bar"><i style="width:${Math.round((u.tokens / maxTokens) * 100)}%"></i></div>
+          <span class="st-usage-val">${u.runs} 次 · ${u.tokens.toFixed(1)}M tokens</span>
+        </div>`;
+      }).join("");
+      elStMain.innerHTML = `<div class="st-page">
+        <div class="st-page-head"><h2>用量</h2><span class="pm-live-chip">本月 · 8 月</span></div>
+        <p class="st-page-sub">按 Agent 统计本月的运行次数与 token 消耗。</p>
+        <div class="st-usage-summary">
+          <div class="st-usage-card"><div class="num">${totalRuns}</div><div class="lbl">任务运行</div></div>
+          <div class="st-usage-card"><div class="num">${totalTokens.toFixed(1)}M</div><div class="lbl">Tokens</div></div>
+          <div class="st-usage-card"><div class="num">3/4</div><div class="lbl">运行时在线</div></div>
+        </div>
+        <div class="st-table">${rows}</div>
+      </div>`;
+    }
+  }
+  document.querySelectorAll("[data-st-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      stTab = btn.getAttribute("data-st-tab");
+      renderSettings();
+    });
+  });
+  /* 设置弹窗：Provider 授权 / 导入扩展 */
+  const elStModal = document.getElementById("st-modal-overlay");
+  const elStModalBody = document.getElementById("st-modal-body");
+  let stModalMode = null;
+  let stModalPv = null;
+  let stImportKind = "skill";
+  function openStModal(crumb, title, bodyHtml, submitLabel) {
+    document.getElementById("st-modal-crumb").textContent = crumb;
+    document.getElementById("st-modal-title").textContent = title;
+    document.getElementById("st-modal-error").textContent = "";
+    document.getElementById("st-modal-submit").textContent = submitLabel;
+    elStModalBody.innerHTML = bodyHtml;
+    elStModal.hidden = false;
+  }
+  function closeStModal() {
+    elStModal.hidden = true;
+    stModalMode = null;
+    stModalPv = null;
+  }
+  function openProviderModal(pvId, act) {
+    if (act === "add") {
+      stModalMode = "add";
+      openStModal("模型授权", "添加 Provider", `
+        <input class="pm-modal-title" id="st-pv-name" type="text" placeholder="Provider 名称，如 Together AI" autocomplete="off" />
+        <div class="st-auth-tabs" id="st-auth-tabs">
+          <button type="button" class="pm-chip is-on" data-auth="key">API Key</button>
+          <button type="button" class="pm-chip" data-auth="oauth">OAuth 授权</button>
+        </div>
+        <div id="st-auth-pane">
+          <div class="st-field"><label>Base URL</label><input class="ct-input" type="text" placeholder="https://api.example.com/v1" /></div>
+          <div class="st-field"><label>API Key</label><input class="ct-input" type="password" placeholder="sk-…" /></div>
+        </div>`, "添加");
+      bindAuthTabs();
+      return;
+    }
+    const pv = providers.find((x) => x.id === pvId);
+    if (!pv) return;
+    stModalPv = pv;
+    stModalMode = act;
+    const keyPane = `<div class="st-field"><label>API Key</label><input class="ct-input" id="st-pv-key" type="password" placeholder="${pv.account ? escapeHtml(pv.account) : "sk-…"}" /></div>
+      <p class="st-hint">密钥只保存在本工作区，Agent 调用时从服务端注入，不会下发到 CLI 日志。</p>`;
+    const oauthPane = `<div class="st-oauth">
+        <span class="st-prov-mark">${escapeHtml(pv.name.slice(0, 1))}</span>
+        <div><div class="st-prov-name">使用 ${escapeHtml(pv.name)} 账号授权</div><div class="st-prov-acct">授权后可调用该账号下的全部模型，可随时在此撤销。</div></div>
+      </div>`;
+    openStModal(pv.name, act === "manage" ? "管理接入" : "连接", `
+      <div class="st-auth-tabs" id="st-auth-tabs">
+        <button type="button" class="pm-chip ${pv.auth === "key" ? "is-on" : ""}" data-auth="key">API Key</button>
+        <button type="button" class="pm-chip ${pv.auth === "oauth" ? "is-on" : ""}" data-auth="oauth">OAuth 授权</button>
+      </div>
+      <div id="st-auth-pane">${pv.auth === "oauth" ? oauthPane : keyPane}</div>`,
+      pv.auth === "oauth" ? "去授权" : "保存");
+    elStModalBody._panes = { key: keyPane, oauth: oauthPane };
+    bindAuthTabs();
+  }
+  function bindAuthTabs() {
+    const tabs = document.getElementById("st-auth-tabs");
+    if (!tabs) return;
+    tabs.querySelectorAll("[data-auth]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const kind = btn.getAttribute("data-auth");
+        tabs.querySelectorAll("[data-auth]").forEach((b) => b.classList.toggle("is-on", b === btn));
+        const pane = document.getElementById("st-auth-pane");
+        if (stModalPv) {
+          stModalPv.auth = kind;
+          pane.innerHTML = elStModalBody._panes[kind];
+          document.getElementById("st-modal-submit").textContent = kind === "oauth" ? "去授权" : "保存";
+        } else {
+          pane.innerHTML = kind === "oauth"
+            ? `<p class="st-hint">点击确认后会跳转该 Provider 的授权页，完成后自动回写可用模型列表。</p>`
+            : `<div class="st-field"><label>Base URL</label><input class="ct-input" type="text" placeholder="https://api.example.com/v1" /></div>
+               <div class="st-field"><label>API Key</label><input class="ct-input" type="password" placeholder="sk-…" /></div>`;
+        }
+      });
+    });
+  }
+  function openImportModal() {
+    stModalMode = "import";
+    stImportKind = "skill";
+    openStModal("技能与扩展", "导入", `
+      <div class="st-auth-tabs" id="st-import-tabs">
+        <button type="button" class="pm-chip is-on" data-imp="skill">Skill</button>
+        <button type="button" class="pm-chip" data-imp="mcp">MCP Server</button>
+        <button type="button" class="pm-chip" data-imp="plugin">Plugin</button>
+      </div>
+      <div id="st-import-pane"></div>`, "导入");
+    renderImportPane();
+    document.querySelectorAll("#st-import-tabs [data-imp]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        stImportKind = btn.getAttribute("data-imp");
+        document.querySelectorAll("#st-import-tabs [data-imp]").forEach((b) => b.classList.toggle("is-on", b === btn));
+        renderImportPane();
+      });
+    });
+  }
+  function renderImportPane() {
+    const pane = document.getElementById("st-import-pane");
+    if (!pane) return;
+    if (stImportKind === "skill") {
+      pane.innerHTML = `<div class="st-field"><label>来源</label><input class="ct-input" id="st-imp-src" type="text" placeholder="owner/repo 或 本地目录路径" /></div>
+        <p class="st-hint">从 GitHub 仓库、本地目录或 SKILL.md 导入；导入后会出现在 Agent 的技能列表里。</p>`;
+    } else if (stImportKind === "mcp") {
+      pane.innerHTML = `<div class="st-field"><label>名称</label><input class="ct-input" type="text" placeholder="figma-mcp" /></div>
+        <div class="st-field"><label>启动命令</label><input class="ct-input" type="text" placeholder="npx -y figma-mcp" /></div>
+        <div class="st-field"><label>环境变量</label><input class="ct-input" type="text" placeholder="KEY=value，多个用空格分隔" /></div>
+        <p class="st-hint">支持 stdio 与 SSE；导入后会先做一次连通性校验。</p>`;
+    } else {
+      pane.innerHTML = `<div class="st-field"><label>插件市场</label><input class="ct-input" type="text" placeholder="搜索官方插件，如 github / sentry" /></div>
+        <p class="st-hint">也可粘贴插件包地址安装，安装后在此页统一启停。</p>`;
+    }
+  }
+  if (elStModal) {
+    document.getElementById("st-modal-close").addEventListener("click", closeStModal);
+    document.getElementById("st-modal-cancel").addEventListener("click", closeStModal);
+    elStModal.addEventListener("mousedown", (e) => { if (e.target === elStModal) closeStModal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !elStModal.hidden) closeStModal(); });
+    document.getElementById("st-modal-submit").addEventListener("click", () => {
+      if (stModalMode === "import") {
+        const src = document.getElementById("st-imp-src");
+        extensions.push({
+          id: "ex-" + Date.now(),
+          kind: stImportKind,
+          name: (src && src.value.trim()) || (stImportKind === "skill" ? "新技能" : stImportKind === "mcp" ? "新 MCP" : "新插件"),
+          desc: "刚导入，待首次调用",
+          src: "手动导入",
+          on: true,
+        });
+      } else if (stModalPv) {
+        stModalPv.state = "connected";
+        if (!stModalPv.account) stModalPv.account = stModalPv.auth === "oauth" ? "zihuang@openwork.ai" : "sk-•••• new";
+        if (!stModalPv.enabled.length) stModalPv.enabled = stModalPv.models.slice(0, 1);
+      }
+      closeStModal();
+      renderSettings();
+    });
+  }
+  if (elNavSettings) {
+    elNavSettings.addEventListener("click", () => setViewMode("settings"));
+  }
   function setViewMode(mode) {
     if (mode === "overview") viewMode = "overview";
+    else if (mode === "settings") viewMode = "settings";
     else if (mode === "projects") viewMode = "projects";
     else if (mode === "docs") viewMode = "docs";
     else if (mode === "drive") viewMode = "drive";
@@ -4664,11 +5604,24 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     else viewMode = "chat";
 
     elAppBody.classList.toggle("mode-overview", viewMode === "overview");
+    elAppBody.classList.toggle("mode-settings", viewMode === "settings");
     elAppBody.classList.toggle("mode-projects", viewMode === "projects");
     elAppBody.classList.toggle("mode-docs", viewMode === "docs");
     elAppBody.classList.toggle("mode-drive", viewMode === "drive");
     elAppBody.classList.toggle("mode-contacts", viewMode === "contacts");
     if (elOverview) elOverview.hidden = viewMode !== "overview";
+    if (elSettingsView) elSettingsView.hidden = viewMode !== "settings";
+    if (elNavSettings) {
+      elNavSettings.classList.toggle("is-active", viewMode === "settings");
+      elNavSettings.setAttribute("aria-current", viewMode === "settings" ? "page" : "false");
+    }
+    if (viewMode === "settings") {
+      openHarness(false);
+      openWorkspace(false);
+      elOverview.classList.remove("is-term-focus");
+      elAppBody.classList.remove("is-term-focus");
+      renderSettings();
+    }
     if (elProjectsView) elProjectsView.hidden = viewMode !== "projects";
     if (elDocsView) elDocsView.hidden = viewMode !== "docs";
     if (elDriveView) elDriveView.hidden = viewMode !== "drive";
@@ -4787,7 +5740,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   }
   function filteredDocs() {
     return docsData.filter((d) => {
-      if (docsNav !== "home" && !(d.nav || []).includes(docsNav)) return false;
       if (docsTab === "recent" && !(d.tabs || []).includes("recent")) return false;
       if (docsTab === "starred" && !d.starred) return false;
       if (docsTab === "unread" && !d.unread) return false;
@@ -4890,6 +5842,27 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   function findProject(id) {
     return projects.find((p) => p.id === id) || null;
   }
+  /** 智能体正在此 issue 上工作（关联 harness 运行中） */
+  function issueWorking(iss) {
+    if (!iss || !iss.convId || !iss.harnessId) return false;
+    const c = conversations.find((x) => x.id === iss.convId);
+    if (!c) return false;
+    const h = findHarness(c, iss.harnessId);
+    return !!h && statusClass(h.status) === "running";
+  }
+  function issueActivity(iss) {
+    if (!iss.activity) {
+      const a = iss.assigneeId ? agentOf(iss.assigneeId) : null;
+      iss.activity = [{ who: "我", text: "创建了 issue", when: "昨天" }];
+      if (a) iss.activity.push({ who: "我", text: "指派给 " + a.name, when: "昨天" });
+      if (iss.harnessId) {
+        const cli = harnessLabelForIssue(iss);
+        iss.activity.push({ who: a ? a.name : "Agent", agent: true, text: "领取任务，在 " + cli + " 上开始执行", when: "2 小时前" });
+        if (issueWorking(iss)) iss.activity.push({ who: a ? a.name : "Agent", agent: true, text: "汇报进展：改动已过本地测试，正在补边界用例", when: "20 分钟前" });
+      }
+    }
+    return iss.activity;
+  }
   function harnessLabelForIssue(iss) {
     if (!iss || !iss.convId || !iss.harnessId) return "";
     const c = conversations.find((x) => x.id === iss.convId);
@@ -4897,13 +5870,25 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     const h = findHarness(c, iss.harnessId);
     return h ? h.cli : "";
   }
-  function nextIssueKey() {
+  const ITEM_TYPES = [
+    { id: "task", label: "Task", prefix: "TASK", hint: "要做的事：需求、改动、交付项" },
+    { id: "issue", label: "Issue", prefix: "ISSUE", hint: "出了问题：缺陷、阻塞、异常" },
+  ];
+  const ITEM_TYPE_LABEL = { task: "Task", issue: "Issue" };
+  function typeOf(iss) {
+    if (iss && iss.type) return iss.type;
+    const p = String(iss && iss.id || "").split("-")[0];
+    if (p === "ISSUE" || p === "BUG") return "issue";
+    return "task";
+  }
+  function nextIssueKey(type) {
+    const t = ITEM_TYPES.find((x) => x.id === (type || "task")) || ITEM_TYPES[0];
     let max = 0;
     issues.forEach((i) => {
-      const m = String(i.id || "").match(/OW-(\d+)/i);
+      const m = String(i.id || "").match(new RegExp("^" + t.prefix + "-(\\d+)$"));
       if (m) max = Math.max(max, parseInt(m[1], 10));
     });
-    return "OW-" + (max + 1);
+    return t.prefix + "-" + (max + 1);
   }
   function closePmDetail() {
     activeIssueId = null;
@@ -4919,13 +5904,15 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     renderPmBoard();
   }
   function openPmCreateIssue(status) {
+    if (pmAllProjects) {
+      pmAllProjects = false;
+      if (!findProject(activeProjectId) && projects[0]) activeProjectId = projects[0].id;
+      renderProjects();
+    }
     if (!findProject(activeProjectId)) return;
     const st = status && ISSUE_COLS.some((c) => c.id === status) ? status : "backlog";
     pmCreateStatus = st;
-    activeIssueId = null;
-    if (elPmLayout) elPmLayout.classList.add("has-detail");
-    renderPmCreateForm();
-    renderPmBoard();
+    openPmModal();
   }
   function createPmIssue(payload) {
     const p = findProject(activeProjectId);
@@ -4937,8 +5924,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     const assigneeId = payload.assigneeId || null;
     const agent = assigneeId ? agents[assigneeId] : null;
     const conv = agent ? convForAgent(assigneeId) : null;
+    const type = ITEM_TYPES.some((t) => t.id === payload.type) ? payload.type : "task";
     const iss = {
-      id: nextIssueKey(),
+      id: nextIssueKey(type),
+      type: type,
       projectId: p.id,
       title: title,
       description: (payload.description || "").trim(),
@@ -4953,102 +5942,190 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     pmCreateStatus = null;
     return iss;
   }
-  function renderPmCreateForm() {
-    if (!elPmDetailBody || !elPmDetailTitle) return;
-    if (pmCreateStatus == null) return;
-    if (elPmLayout) elPmLayout.classList.add("has-detail");
+  /* 新增 Issue 弹窗（Linear 风格） */
+  const elPmModalOverlay = document.getElementById("pm-modal-overlay");
+  const elPmModalChips = document.getElementById("pm-modal-chips");
+  let pmDraft = null;
+  let pmCreateType = "task";
+  function openPmModal() {
+    if (!elPmModalOverlay) return;
     const p = findProject(activeProjectId);
-    const draftStatus = pmCreateStatus;
-    elPmDetailTitle.textContent = "新增 Issue";
-    const statusChips = ISSUE_COLS.map((col) => {
-      const on = draftStatus === col.id ? " is-active" : "";
-      return `<button type="button" class="pm-status-chip${on}" data-action="draft-status" data-status="${col.id}">${escapeHtml(col.label)}</button>`;
+    pmDraft = { type: pmCreateType || "task", status: pmCreateStatus || "backlog", priority: "medium", assigneeId: "" };
+    const crumb = document.getElementById("pm-modal-crumb");
+    if (crumb) crumb.textContent = p ? p.name : "项目";
+    document.getElementById("pm-new-title").value = "";
+    document.getElementById("pm-new-desc").value = "";
+    const err = document.getElementById("pm-new-error");
+    if (err) err.textContent = "";
+    renderPmModalChips();
+    applyModalCopy();
+    elPmModalOverlay.hidden = false;
+    requestAnimationFrame(() => document.getElementById("pm-new-title").focus());
+  }
+  /** 根据类型刷新弹窗文案 */
+  function applyModalCopy() {
+    const t = ITEM_TYPES.find((x) => x.id === (pmDraft && pmDraft.type)) || ITEM_TYPES[0];
+    const head = document.getElementById("pm-modal-kind");
+    if (head) head.textContent = "新建 " + t.label;
+    const title = document.getElementById("pm-new-title");
+    if (title) title.placeholder = t.id === "task" ? "Task 标题：要做什么" : "Issue 标题：什么出了问题";
+    const desc = document.getElementById("pm-new-desc");
+    if (desc) desc.placeholder = t.id === "task" ? "背景、范围与验收标准…" : "复现步骤、期望与实际表现…";
+    const submit = document.getElementById("pm-modal-submit");
+    if (submit) submit.textContent = "创建 " + t.label;
+  }
+  function closePmModal() {
+    if (elPmModalOverlay) elPmModalOverlay.hidden = true;
+    pmCreateStatus = null;
+    pmDraft = null;
+  }
+  function pmChipMenu(items, cur, key) {
+    return items.map(([v, label, extra]) => {
+      const on = String(cur) === String(v);
+      return `<button type="button" class="pm-chip ${on ? "is-on" : ""}" data-draft-key="${key}" data-draft-val="${escapeHtml(String(v))}">${extra || ""}${escapeHtml(label)}</button>`;
     }).join("");
-    const agentOpts = Object.keys(agents).map((id) => {
-      const a = agents[id];
-      return `<option value="${escapeHtml(id)}">${escapeHtml(a.name)} · ${escapeHtml(a.role || "Agent")}</option>`;
-    }).join("");
-    const prioOpts = ["urgent", "high", "medium", "low", "none"].map((k) =>
-      `<option value="${k}"${k === "medium" ? " selected" : ""}>${escapeHtml(PRIO_LABEL[k])}</option>`
-    ).join("");
-    elPmDetailBody.innerHTML = `
-      <div class="pm-form-field">
-        <label for="pm-new-title">标题</label>
-        <input class="pm-input" id="pm-new-title" data-od-id="pm-new-title" type="text" maxlength="120" placeholder="简要描述要做的事" autocomplete="off" />
-      </div>
-      <div class="pm-form-field">
-        <label for="pm-new-desc">描述</label>
-        <textarea class="pm-textarea" id="pm-new-desc" data-od-id="pm-new-desc" placeholder="补充验收标准、背景或依赖（可选）"></textarea>
-      </div>
-      <div class="pm-field">
-        <label>状态</label>
-        <div class="pm-status-select" id="pm-new-status">${statusChips}</div>
-      </div>
-      <div class="pm-form-field">
-        <label for="pm-new-prio">优先级</label>
-        <select class="pm-select" id="pm-new-prio" data-od-id="pm-new-prio">${prioOpts}</select>
-      </div>
-      <div class="pm-form-field">
-        <label for="pm-new-assignee">负责人</label>
-        <select class="pm-select" id="pm-new-assignee" data-od-id="pm-new-assignee">
-          <option value="">未分配</option>
-          ${agentOpts}
-        </select>
-      </div>
-      <div class="pm-field">
-        <label>所属项目</label>
-        <div class="val">${p ? escapeHtml(p.name) : "—"}</div>
-      </div>
-      <div class="pm-form-error" id="pm-new-error" aria-live="polite"></div>
-      <div class="pm-detail-actions">
-        <button type="button" class="pm-btn pm-btn-primary" data-action="submit-new-issue" data-od-id="pm-submit-new-issue">创建 Issue</button>
-        <button type="button" class="pm-btn" data-action="close-detail">取消</button>
-      </div>`;
-    elPmDetailBody.querySelectorAll("[data-action='draft-status']").forEach((btn) => {
+  }
+  function renderPmModalChips() {
+    if (!elPmModalChips || !pmDraft) return;
+    const typeItems = ITEM_TYPES.map((t) => [t.id, t.label]);
+    const statusItems = ISSUE_COLS.map((c) => [c.id, c.label]);
+    const prioItems = ["urgent", "high", "medium", "low"].map((k) => [k, PRIO_LABEL[k]]);
+    const agentItems = [["", "未分配"]].concat(
+      Object.keys(agents).filter((k) => k !== "product").map((id) => {
+        const a = agents[id];
+        return [id, a.name, `<span class="pm-chip-av" style="background:${a.color}">${escapeHtml(a.short.slice(0, 1))}</span>`];
+      })
+    );
+    const curType = ITEM_TYPES.find((t) => t.id === pmDraft.type) || ITEM_TYPES[0];
+    elPmModalChips.innerHTML =
+      `<div class="pm-chip-group"><span class="pm-chip-label">类型</span>${pmChipMenu(typeItems, pmDraft.type, "type")}<span class="pm-type-hint">${escapeHtml(curType.hint)}</span></div>` +
+      `<div class="pm-chip-group"><span class="pm-chip-label">状态</span>${pmChipMenu(statusItems, pmDraft.status, "status")}</div>` +
+      `<div class="pm-chip-group"><span class="pm-chip-label">优先级</span>${pmChipMenu(prioItems, pmDraft.priority, "priority")}</div>` +
+      `<div class="pm-chip-group"><span class="pm-chip-label">负责人</span>${pmChipMenu(agentItems, pmDraft.assigneeId, "assigneeId")}</div>`;
+    elPmModalChips.querySelectorAll("[data-draft-key]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const st = btn.getAttribute("data-status");
-        if (!st) return;
-        pmCreateStatus = st;
-        elPmDetailBody.querySelectorAll("[data-action='draft-status']").forEach((b) => {
-          b.classList.toggle("is-active", b.getAttribute("data-status") === st);
-        });
+        const k = btn.getAttribute("data-draft-key");
+        pmDraft[k] = btn.getAttribute("data-draft-val");
+        renderPmModalChips();
+        if (k === "type") applyModalCopy();
       });
     });
+  }
+  (function bindPmModal() {
+    if (!elPmModalOverlay) return;
+    document.getElementById("pm-modal-close").addEventListener("click", closePmModal);
+    document.getElementById("pm-modal-cancel").addEventListener("click", closePmModal);
+    elPmModalOverlay.addEventListener("mousedown", (e) => {
+      if (e.target === elPmModalOverlay) closePmModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !elPmModalOverlay.hidden) closePmModal();
+    });
     const titleInput = document.getElementById("pm-new-title");
-    const errEl = document.getElementById("pm-new-error");
-    const submit = elPmDetailBody.querySelector("[data-action='submit-new-issue']");
-    if (submit) {
-      submit.addEventListener("click", () => {
-        const title = titleInput ? titleInput.value : "";
-        if (!(title || "").trim()) {
-          if (errEl) errEl.textContent = "请填写标题";
-          if (titleInput) titleInput.focus();
-          return;
-        }
-        if (errEl) errEl.textContent = "";
-        const iss = createPmIssue({
-          title: title,
-          description: (document.getElementById("pm-new-desc") || {}).value || "",
-          status: pmCreateStatus || "backlog",
-          priority: (document.getElementById("pm-new-prio") || {}).value || "medium",
-          assigneeId: (document.getElementById("pm-new-assignee") || {}).value || "",
-        });
-        if (!iss) return;
-        renderProjects();
-        openPmDetail(iss.id);
+    titleInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        document.getElementById("pm-modal-submit").click();
+      }
+    });
+    document.getElementById("pm-modal-submit").addEventListener("click", () => {
+      const errEl = document.getElementById("pm-new-error");
+      const title = titleInput.value;
+      if (!(title || "").trim()) {
+        if (errEl) errEl.textContent = "请填写标题";
+        titleInput.focus();
+        return;
+      }
+      const iss = createPmIssue({
+        title: title,
+        description: document.getElementById("pm-new-desc").value || "",
+        type: (pmDraft && pmDraft.type) || "task",
+        status: (pmDraft && pmDraft.status) || "backlog",
+        priority: (pmDraft && pmDraft.priority) || "medium",
+        assigneeId: (pmDraft && pmDraft.assigneeId) || "",
       });
-    }
-    if (titleInput) {
-      titleInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" && !e.shiftKey) {
-          e.preventDefault();
-          if (submit) submit.click();
-        }
+      if (!iss) return;
+      closePmModal();
+      renderProjects();
+    });
+  })();
+  /* 新建项目：必选代码源（本地目录或 GitHub 仓库） */
+  const elPjModal = document.getElementById("pj-modal-overlay");
+  let pjSrcKind = "local";
+  const PROJ_ICON_COLORS = ["#3370ff", "#00a5c0", "#ff8800", "#34c724", "#1f2329"];
+  function renderPjPane() {
+    const pane = document.getElementById("pj-src-pane");
+    if (!pane) return;
+    if (pjSrcKind === "local") {
+      pane.innerHTML = `<div class="st-field"><label>本地目录</label>
+          <div class="pj-picker">
+            <input class="ct-input" id="pj-src" type="text" placeholder="~/work/openwork/apps/web" autocomplete="off" />
+            <button type="button" class="pm-tool-btn" id="pj-browse">选择…</button>
+          </div>
+        </div>
+        <p class="st-hint">Agent 会在这个目录下读写代码，项目内所有 issue 共用它。</p>`;
+      const br = document.getElementById("pj-browse");
+      if (br) br.addEventListener("click", () => {
+        const el = document.getElementById("pj-src");
+        el.value = "~/work/openwork";
+        el.focus();
       });
-      titleInput.focus();
+    } else {
+      pane.innerHTML = `<div class="st-field"><label>仓库地址</label>
+          <input class="ct-input" id="pj-src" type="text" placeholder="https://github.com/owner/repo 或 owner/repo" autocomplete="off" />
+        </div>
+        <div class="st-field"><label>分支</label><input class="ct-input" id="pj-branch" type="text" placeholder="main" autocomplete="off" /></div>
+        <p class="st-hint">首次创建会 clone 到本地工作区；Agent 提交会推到该仓库的分支。</p>`;
     }
-    const closeBtn = elPmDetailBody.querySelector("[data-action='close-detail']");
-    if (closeBtn) closeBtn.addEventListener("click", closePmDetail);
+  }
+  function openPjModal() {
+    if (!elPjModal) return;
+    pjSrcKind = "local";
+    document.getElementById("pj-name").value = "";
+    document.getElementById("pj-error").textContent = "";
+    document.querySelectorAll("#pj-src-tabs [data-pj-src]").forEach((b) => b.classList.toggle("is-on", b.getAttribute("data-pj-src") === "local"));
+    renderPjPane();
+    elPjModal.hidden = false;
+    requestAnimationFrame(() => document.getElementById("pj-name").focus());
+  }
+  function closePjModal() { if (elPjModal) elPjModal.hidden = true; }
+  if (elPjModal) {
+    document.querySelectorAll("#pj-src-tabs [data-pj-src]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        pjSrcKind = btn.getAttribute("data-pj-src");
+        document.querySelectorAll("#pj-src-tabs [data-pj-src]").forEach((b) => b.classList.toggle("is-on", b === btn));
+        renderPjPane();
+      });
+    });
+    document.getElementById("pj-modal-close").addEventListener("click", closePjModal);
+    document.getElementById("pj-cancel").addEventListener("click", closePjModal);
+    elPjModal.addEventListener("mousedown", (e) => { if (e.target === elPjModal) closePjModal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !elPjModal.hidden) closePjModal(); });
+    document.getElementById("pj-submit").addEventListener("click", () => {
+      const err = document.getElementById("pj-error");
+      const name = (document.getElementById("pj-name").value || "").trim();
+      const srcEl = document.getElementById("pj-src");
+      const src = (srcEl && srcEl.value || "").trim();
+      if (!name) { err.textContent = "请填写项目名称"; document.getElementById("pj-name").focus(); return; }
+      if (!src) { err.textContent = pjSrcKind === "local" ? "请选择本地目录" : "请填写仓库地址"; srcEl.focus(); return; }
+      const branchEl = document.getElementById("pj-branch");
+      const id = "p-" + Date.now();
+      projects.push({
+        id: id,
+        name: name,
+        icon: name.slice(0, 1),
+        color: PROJ_ICON_COLORS[projects.length % PROJ_ICON_COLORS.length],
+        status: "planned",
+        priority: "medium",
+        description: "",
+        srcKind: pjSrcKind,
+        resource: src,
+        branch: pjSrcKind === "github" ? ((branchEl && branchEl.value.trim()) || "main") : "",
+      });
+      activeProjectId = id;
+      closePjModal();
+      renderProjects();
+    });
   }
   function renderPmProjList() {
     if (!elPmProjList) return;
@@ -5056,22 +6133,33 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     elPmProjList.innerHTML = projects.map((p) => {
       const prog = projectProgress(p.id);
       const lead = p.leadId ? agentOf(p.leadId) : null;
-      const active = p.id === activeProjectId ? " is-active" : "";
+      const active = (!pmAllProjects && p.id === activeProjectId) ? " is-active" : "";
       return `<button type="button" class="pm-proj${active}" role="option" aria-selected="${p.id === activeProjectId}" data-pid="${p.id}" data-od-id="pm-proj-${p.id}">
         <div class="pm-proj-top">
           <span class="pm-proj-icon" style="background:${escapeHtml(p.color)}" aria-hidden="true">${escapeHtml(p.icon || p.name.slice(0, 1))}</span>
           <span class="pm-proj-name">${escapeHtml(p.name)}</span>
-          <span class="pm-proj-status is-${escapeHtml(p.status)}">${escapeHtml(PROJ_STATUS_LABEL[p.status] || p.status)}</span>
         </div>
-        <div class="pm-proj-progress">
-          <div class="pm-bar" aria-hidden="true"><i style="width:${prog.pct}%"></i></div>
-          <span class="pm-prog-label">${prog.done}/${prog.total}</span>
-        </div>
-        <div class="pm-proj-lead">${lead ? "负责人 · " + escapeHtml(lead.name) : "未指定负责人"}</div>
+        ${p.resource ? `<span class="pm-proj-src">${p.srcKind === "github"
+          ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>'
+          : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2h7A1.5 1.5 0 0 1 19 9.5v7A1.5 1.5 0 0 1 17.5 18h-13A1.5 1.5 0 0 1 3 16.5v-9Z"/></svg>'}<span class="pm-proj-src-text" title="${escapeHtml(p.resource)}">${escapeHtml(p.resource)}</span></span>` : ""}
       </button>`;
     }).join("");
+    const allBtn = document.getElementById("pm-proj-all");
+    if (allBtn) {
+      allBtn.classList.toggle("is-active", pmAllProjects);
+      if (!allBtn._bound) {
+        allBtn._bound = true;
+        allBtn.addEventListener("click", () => {
+          pmAllProjects = true;
+          activeIssueId = null;
+          if (elPmLayout) elPmLayout.classList.remove("has-detail");
+          renderProjects();
+        });
+      }
+    }
     elPmProjList.querySelectorAll(".pm-proj").forEach((btn) => {
       btn.addEventListener("click", () => {
+        pmAllProjects = false;
         activeProjectId = btn.getAttribute("data-pid");
         activeIssueId = null;
         pmCreateStatus = null;
@@ -5081,33 +6169,36 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     });
   }
   function renderPmBoard() {
-    const p = findProject(activeProjectId);
+    const p = pmAllProjects ? { id: "__all", name: "全部项目" } : findProject(activeProjectId);
     if (!elPmBoard || !elPmMainHead) return;
     if (!p) {
       elPmMainHead.hidden = true;
       elPmBoard.hidden = true;
+      const tb0 = document.getElementById("pm-toolbar");
+      if (tb0) tb0.hidden = true;
       return;
     }
-    const list = issuesOfProject(p.id);
-    const prog = projectProgress(p.id);
-    const lead = p.leadId ? agentOf(p.leadId) : null;
+    const listAll = pmAllProjects ? issues.slice() : issuesOfProject(p.id);
+    let list = pmScope === "all" ? listAll : listAll.filter((i) => (i.assigneeKind || "agent") === pmScope);
+    if (pmWorkingOnly) list = list.filter(issueWorking);
+    const tb = document.getElementById("pm-toolbar");
+    if (tb) tb.hidden = false;
+    const liveChip = document.getElementById("pm-live-chip");
+    if (liveChip) {
+      const n = listAll.filter(issueWorking).length;
+      liveChip.textContent = n + " 个智能体工作中";
+      liveChip.classList.toggle("is-on", pmWorkingOnly);
+      if (!liveChip._bound) {
+        liveChip._bound = true;
+        liveChip.addEventListener("click", () => {
+          pmWorkingOnly = !pmWorkingOnly;
+          renderPmBoard();
+        });
+      }
+    }
     elPmMainHead.hidden = false;
     elPmBoard.hidden = false;
     if (elPmMainTitle) elPmMainTitle.textContent = p.name;
-    if (elPmMainStatus) {
-      elPmMainStatus.textContent = PROJ_STATUS_LABEL[p.status] || p.status;
-      elPmMainStatus.className = "pm-proj-status is-" + p.status;
-    }
-    if (elPmMainDesc) elPmMainDesc.textContent = p.description || "";
-    if (elPmMainMeta) {
-      elPmMainMeta.innerHTML =
-        `<span>进度 <strong style="font-family:var(--font-mono);font-weight:600">${prog.pct}%</strong> · ${prog.done}/${prog.total} 完成</span>` +
-        `<span class="sep">|</span>` +
-        `<span>负责人 ${lead ? escapeHtml(lead.name) : "—"}</span>` +
-        `<span class="sep">|</span>` +
-        `<span>资源 ${escapeHtml(p.resource || "—")}</span>` +
-        (p.due ? `<span class="sep">|</span><span>截止 ${escapeHtml(p.due)}</span>` : "");
-    }
     elPmBoard.innerHTML = ISSUE_COLS.map((col) => {
       const colItems = list.filter((i) => i.status === col.id);
       const cards = colItems.length
@@ -5116,23 +6207,29 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
             const hLabel = harnessLabelForIssue(iss);
             const sel = iss.id === activeIssueId ? " is-selected" : "";
             return `<button type="button" class="pm-issue${sel}" data-action="open-issue" data-iid="${iss.id}" data-od-id="pm-issue-${iss.id}">
-              <span class="pm-issue-key">${escapeHtml(iss.id)}</span>
+              <span class="pm-issue-key">${prioIcon(iss.priority)}<span class="pm-type-tag is-${typeOf(iss)}">${escapeHtml(ITEM_TYPE_LABEL[typeOf(iss)])}</span><span class="pm-issue-num">${escapeHtml(String(iss.id).replace(/^[A-Z]+-/, ""))}</span>${issueWorking(iss) ? `<span class="pm-working" title="${escapeHtml(hLabel)} 正在执行"><span class="pulse"></span>工作中</span>` : ""}</span>
               <span class="pm-issue-title">${escapeHtml(iss.title)}</span>
+              ${iss.description ? `<span class="pm-issue-desc">${escapeHtml(iss.description)}</span>` : ""}
+              ${pmAllProjects ? (() => { const pp = findProject(iss.projectId); return pp ? `<span class="pm-issue-proj"><span class="pm-issue-proj-dot" style="background:${escapeHtml(pp.color)}"></span>${escapeHtml(pp.name)}</span>` : ""; })() : ""}
               ${hLabel ? `<span class="pm-issue-harness">${escapeHtml(hLabel)}</span>` : ""}
               <div class="pm-issue-foot">
-                <span class="pm-prio is-${escapeHtml(iss.priority || "none")}">${escapeHtml(PRIO_LABEL[iss.priority] || "—")}</span>
-                ${a ? `<span class="pm-assignee"><span class="pm-assignee-av" style="background:${a.color}">${escapeHtml(a.short)}</span>${escapeHtml(a.name)}</span>` : `<span class="pm-assignee" style="color:var(--muted)">未分配</span>`}
+                ${a ? `<span class="pm-assignee"><span class="pm-assignee-av" style="background:${a.color}">${escapeHtml(a.short.slice(0, 1))}</span>${escapeHtml(a.name)}</span>` : `<span class="pm-assignee" style="color:var(--muted)">未分配</span>`}
+                <span class="pm-issue-updated">${escapeHtml(issueUpdatedLabel(iss))}</span>
               </div>
             </button>`;
           }).join("")
-        : `<div class="pm-col-empty">暂无</div>`;
-      return `<div class="pm-col" data-od-id="pm-col-${col.id}">
-        <div class="pm-col-head"><span class="dot is-${col.id}" aria-hidden="true"></span>${escapeHtml(col.label)}<span class="pm-col-count">${colItems.length}</span></div>
+        : `<div class="pm-col-empty">无 issue</div>`;
+      return `<div class="pm-col is-${col.id}" data-od-id="pm-col-${col.id}">
+        <div class="pm-col-head">
+          ${statusColIcon(col.id)}
+          <span>${escapeHtml(col.label)}</span>
+          <span class="pm-col-count">${colItems.length}</span>
+          <span class="pm-col-tools">
+            <button type="button" class="pm-col-tool" aria-label="列操作" title="更多"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg></button>
+            <button type="button" class="pm-col-tool" data-action="add-issue" data-status="${col.id}" data-od-id="pm-col-add-${col.id}" aria-label="在${escapeHtml(col.label)}新建" title="新建"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          </span>
+        </div>
         <div class="pm-col-cards">${cards}</div>
-        <button type="button" class="pm-col-add" data-action="add-issue" data-status="${col.id}" data-od-id="pm-col-add-${col.id}" aria-label="在${escapeHtml(col.label)}新增 Issue">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-          新增
-        </button>
       </div>`;
     }).join("");
     elPmBoard.querySelectorAll("[data-action='open-issue']").forEach((btn) => {
@@ -5141,13 +6238,18 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     elPmBoard.querySelectorAll("[data-action='add-issue']").forEach((btn) => {
       btn.addEventListener("click", () => openPmCreateIssue(btn.getAttribute("data-status")));
     });
+    document.querySelectorAll("[data-pm-scope]").forEach((btn) => {
+      btn.classList.toggle("is-on", btn.getAttribute("data-pm-scope") === pmScope);
+      if (btn._pmBound) return;
+      btn._pmBound = true;
+      btn.addEventListener("click", () => {
+        pmScope = btn.getAttribute("data-pm-scope");
+        renderPmBoard();
+      });
+    });
   }
   function renderPmDetail() {
     if (!elPmDetailBody || !elPmDetailTitle) return;
-    if (pmCreateStatus != null) {
-      renderPmCreateForm();
-      return;
-    }
     const iss = findIssue(activeIssueId);
     if (!iss) {
       if (elPmLayout) elPmLayout.classList.remove("has-detail");
@@ -5157,45 +6259,81 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     const a = iss.assigneeId ? agentOf(iss.assigneeId) : null;
     const p = findProject(iss.projectId);
     const hLabel = harnessLabelForIssue(iss);
-    elPmDetailTitle.textContent = iss.id + " · " + iss.title;
-    const statusChips = ISSUE_COLS.map((col) => {
-      const on = iss.status === col.id ? " is-active" : "";
-      return `<button type="button" class="pm-status-chip${on}" data-action="set-status" data-status="${col.id}">${escapeHtml(col.label)}</button>`;
-    }).join("");
+    const working = issueWorking(iss);
+    elPmDetailTitle.textContent = ITEM_TYPE_LABEL[typeOf(iss)] + " " + iss.id + " · " + iss.title;
+    const statusChips = ISSUE_COLS.map((col) =>
+      `<button type="button" class="pm-chip ${iss.status === col.id ? "is-on" : ""}" data-action="set-status" data-status="${col.id}">${escapeHtml(col.label)}</button>`
+    ).join("");
+    const prioChips = ["urgent", "high", "medium", "low"].map((k) =>
+      `<button type="button" class="pm-chip ${iss.priority === k ? "is-on" : ""}" data-action="set-prio" data-prio="${k}">${escapeHtml(PRIO_LABEL[k])}</button>`
+    ).join("");
+    const assigneeChips = [`<button type="button" class="pm-chip ${!iss.assigneeId ? "is-on" : ""}" data-action="set-assignee" data-aid="">未分配</button>`]
+      .concat(Object.keys(agents).filter((k) => k !== "product").map((id) =>
+        `<button type="button" class="pm-chip ${iss.assigneeId === id ? "is-on" : ""}" data-action="set-assignee" data-aid="${id}">${escapeHtml(agents[id].name)}</button>`
+      )).join("");
+    const timeline = issueActivity(iss).map((e) =>
+      `<div class="pm-tl-item ${e.agent ? "is-agent" : ""}">
+        <span class="pm-tl-dot" aria-hidden="true"></span>
+        <div class="pm-tl-body"><span class="pm-tl-who">${escapeHtml(e.who)}</span> ${escapeHtml(e.text)}<span class="pm-tl-when">${escapeHtml(e.when)}</span></div>
+      </div>`
+    ).join("");
     elPmDetailBody.innerHTML = `
       <div class="pm-field">
         <label>描述</label>
         <p>${escapeHtml(iss.description || "—")}</p>
       </div>
+      <div class="pm-field"><label>状态</label><div class="pm-picker">${statusChips}</div></div>
+      <div class="pm-field"><label>优先级</label><div class="pm-picker">${prioChips}</div></div>
+      <div class="pm-field"><label>负责人</label><div class="pm-picker">${assigneeChips}</div></div>
+      ${hLabel ? `<div class="pm-field">
+        <label>执行记录</label>
+        <div class="pm-exec ${working ? "is-running" : ""}">
+          <span class="pulse" aria-hidden="true"></span>
+          <span class="pm-exec-cli">${escapeHtml(hLabel)}</span>
+          <span class="pm-exec-state">${working ? "正在执行" : "已结束"}</span>
+          ${iss.convId ? `<button type="button" class="pm-exec-open" data-action="goto-chat" data-cid="${iss.convId}" data-hid="${iss.harnessId || ""}">打开终端</button>` : ""}
+        </div>
+      </div>` : ""}
       <div class="pm-field">
-        <label>状态</label>
-        <div class="pm-status-select">${statusChips}</div>
-      </div>
-      <div class="pm-field">
-        <label>优先级</label>
-        <div class="val"><span class="pm-prio is-${escapeHtml(iss.priority || "none")}">${escapeHtml(PRIO_LABEL[iss.priority] || "—")}</span></div>
-      </div>
-      <div class="pm-field">
-        <label>负责人</label>
-        <div class="val">${a ? `<span class="pm-assignee" style="margin:0"><span class="pm-assignee-av" style="background:${a.color}">${escapeHtml(a.short)}</span>${escapeHtml(a.name)} · Agent</span>` : "未分配"}</div>
-      </div>
-      <div class="pm-field">
-        <label>所属项目</label>
-        <div class="val">${p ? escapeHtml(p.name) : "—"}</div>
-      </div>
-      ${hLabel ? `<div class="pm-field"><label>关联 Harness</label><div class="val" style="font-family:var(--font-mono);font-size:12px">${escapeHtml(hLabel)}</div></div>` : ""}
-      <div class="pm-detail-actions">
-        ${iss.convId ? `<button type="button" class="pm-btn pm-btn-primary" data-action="goto-chat" data-cid="${iss.convId}" data-hid="${iss.harnessId || ""}">打开对话${hLabel ? " / 终端" : ""}</button>` : ""}
-        <button type="button" class="pm-btn" data-action="close-detail">关闭详情</button>
+        <label>活动</label>
+        <div class="pm-timeline">${timeline}</div>
+        <div class="pm-comment-row">
+          <input class="pm-input" id="pm-comment-input" type="text" placeholder="写个评论，Agent 也会看到…" autocomplete="off" />
+          <button type="button" class="pm-btn" id="pm-comment-send">发送</button>
+        </div>
       </div>`;
+    function logAct(text) {
+      issueActivity(iss).push({ who: "我", text: text, when: "刚刚" });
+    }
     elPmDetailBody.querySelectorAll("[data-action='set-status']").forEach((btn) => {
       btn.addEventListener("click", () => {
         const st = btn.getAttribute("data-status");
-        const target = findIssue(activeIssueId);
-        if (!target || !st) return;
-        target.status = st;
+        if (!st || iss.status === st) return;
+        iss.status = st;
+        const col = ISSUE_COLS.find((c) => c.id === st);
+        logAct("将状态改为「" + (col ? col.label : st) + "」");
         renderProjects();
-        openPmDetail(target.id);
+      });
+    });
+    elPmDetailBody.querySelectorAll("[data-action='set-prio']").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const k = btn.getAttribute("data-prio");
+        if (!k || iss.priority === k) return;
+        iss.priority = k;
+        logAct("将优先级改为「" + PRIO_LABEL[k] + "」");
+        renderProjects();
+      });
+    });
+    elPmDetailBody.querySelectorAll("[data-action='set-assignee']").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const aid = btn.getAttribute("data-aid");
+        if ((iss.assigneeId || "") === aid) return;
+        iss.assigneeId = aid || null;
+        iss.assigneeKind = aid ? "agent" : null;
+        const conv = aid ? convForAgent(aid) : null;
+        iss.convId = conv ? conv.id : null;
+        logAct(aid ? "指派给 " + agents[aid].name : "取消了指派");
+        renderProjects();
       });
     });
     const go = elPmDetailBody.querySelector("[data-action='goto-chat']");
@@ -5207,15 +6345,26 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
         selectConv(cid, hid ? { openHarness: true, harnessId: hid } : {});
       });
     }
-    const closeBtn = elPmDetailBody.querySelector("[data-action='close-detail']");
-    if (closeBtn) closeBtn.addEventListener("click", closePmDetail);
+    const cInput = document.getElementById("pm-comment-input");
+    const cSend = document.getElementById("pm-comment-send");
+    function sendComment() {
+      const v = (cInput.value || "").trim();
+      if (!v) return;
+      issueActivity(iss).push({ who: "我", text: "评论：" + v, when: "刚刚" });
+      renderPmDetail();
+    }
+    if (cSend) cSend.addEventListener("click", sendComment);
+    if (cInput) cInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); sendComment(); } });
   }
   function renderProjects() {
     renderPmProjList();
     renderPmBoard();
-    if (pmCreateStatus != null) renderPmCreateForm();
-    else if (activeIssueId) renderPmDetail();
+    if (activeIssueId) renderPmDetail();
     else if (elPmLayout) elPmLayout.classList.remove("has-detail");
+  }
+  const elBtnPmNewProject = document.getElementById("btn-pm-new-project");
+  if (elBtnPmNewProject) {
+    elBtnPmNewProject.addEventListener("click", openPjModal);
   }
   if (elBtnPmNewIssue) {
     elBtnPmNewIssue.addEventListener("click", () => openPmCreateIssue("backlog"));
@@ -5666,7 +6815,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
           <div class="ct-avatar" style="background:${a.color}" aria-hidden="true">${escapeHtml(a.short)}</div>
           <div class="ct-item-main">
             <div class="ct-item-name">${escapeHtml(a.name)}</div>
-            <div class="ct-item-sub">${escapeHtml(a.role || "")} · ${escapeHtml(a.title || "")}</div>
+            <div class="ct-item-sub">${escapeHtml(a.role || "")}</div>
           </div>
           <span class="ct-item-meta">${n} CLI</span>
         </button>`;
@@ -5683,37 +6832,149 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
       });
     });
   }
+  /** 已授权的模型（模型授权页中已连接且开启的）；当前值总是保留 */
+  function authorizedModels(cur) {
+    const list = [];
+    providers.forEach((pv) => {
+      if (pv.state !== "connected") return;
+      pv.enabled.forEach((m) => { if (list.indexOf(m) < 0) list.push(m); });
+    });
+    if (cur && list.indexOf(cur) < 0) list.unshift(cur);
+    return list.length ? list : MODEL_CATALOG.slice();
+  }
+  function modelSelect(sel, attrs) {
+    return `<select class="ct-input ct-input-sm" ${attrs}>` + authorizedModels(sel).map((m) =>
+      `<option value="${escapeHtml(m)}"${m === sel ? " selected" : ""}>${escapeHtml(m)}</option>`
+    ).join("") + `</select>`;
+  }
+  function thinkSeg(cur, attrs) {
+    return `<div class="ct-seg">` + THINKING_LEVELS.map((lv) =>
+      `<button type="button" class="ct-seg-btn ${cur === lv ? "is-on" : ""}" data-value="${lv}" ${attrs}>${escapeHtml(THINKING_LABEL[lv])}</button>`
+    ).join("") + `</div>`;
+  }
+  function ctSwitch(on, attrs) {
+    return `<button type="button" class="ct-switch ${on ? "is-on" : ""}" role="switch" aria-checked="${on}" ${attrs}><span class="ct-switch-knob" aria-hidden="true"></span></button>`;
+  }
+  function ctSelect(pairs, cur, attrs) {
+    return `<select class="ct-input ct-input-sm" ${attrs}>` + pairs.map(([v, l]) =>
+      `<option value="${v}"${v === cur ? " selected" : ""}>${escapeHtml(l)}</option>`
+    ).join("") + `</select>`;
+  }
+  function ctRow(label, hint, control) {
+    return `<div class="ct-row">
+      <div class="ct-row-label"><span>${escapeHtml(label)}</span>${hint ? `<em>${escapeHtml(hint)}</em>` : ""}</div>
+      <div class="ct-row-control">${control}</div>
+    </div>`;
+  }
   function renderAgentDetail(a) {
     const clis = a.configuredClis || [];
-    const chips = HARNESS_CATALOG.map((cli) => {
+    const rt = a.rt;
+    const harnessRows = HARNESS_CATALOG.map((cli) => {
       const on = clis.indexOf(cli) >= 0;
-      return `<button type="button" class="ct-cli-chip ${on ? "is-on" : ""}" data-action="toggle-cli" data-cli="${escapeHtml(cli)}" data-od-id="ct-cli-${a.id}-${cli.replace(/\s+/g, "-")}">
-        <span class="dot" aria-hidden="true"></span>${escapeHtml(cli)}
-      </button>`;
+      const cfg = a.harnessCfg[cli] || { model: a.model, thinking: a.thinking };
+      const isDefault = a.defaultCli === cli;
+      return `<div class="ct-hn ${on ? "is-on" : ""}" data-od-id="ct-hn-${cli.replace(/\s+/g, "-")}">
+        <div class="ct-hn-head">
+          <span class="ct-hn-name">${escapeHtml(cli)}</span>
+          ${on && isDefault ? `<span class="ct-hn-badge">默认</span>` : ""}
+          ${on && !isDefault ? `<button type="button" class="ct-hn-setdef" data-action="set-default-cli" data-cli="${escapeHtml(cli)}">设为默认</button>` : ""}
+          <span class="ct-hn-spacer"></span>
+          ${ctSwitch(on, `data-action="toggle-cli" data-cli="${escapeHtml(cli)}" aria-label="启用 ${escapeHtml(cli)}"`)}
+        </div>
+        ${on ? `<div class="ct-hn-body">
+          ${ctRow("模型", "", modelSelect(cfg.model, `data-action="set-cli-model" data-cli="${escapeHtml(cli)}"`))}
+          ${ctRow("Thinking Level", "", thinkSeg(cfg.thinking, `data-action="set-cli-thinking" data-cli="${escapeHtml(cli)}"`))}
+        </div>` : ""}
+      </div>`;
     }).join("");
+    const skills = a.skills || [];
+    const skillRows = SKILL_CATALOG.map((s) => {
+      const on = skills.indexOf(s.id) >= 0;
+      const open = ctSkillOpen === s.id;
+      return `<div class="ct-skill ${on ? "is-on" : ""} ${open ? "is-open" : ""}">
+        <div class="ct-skill-head" role="button" tabindex="0" data-action="expand-skill" data-skill="${escapeHtml(s.id)}">
+          <svg class="ct-skill-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          <div class="ct-skill-titles">
+            <span class="ct-skill-name">${escapeHtml(s.id)}</span>
+            <span class="ct-skill-desc">${escapeHtml(s.desc)}</span>
+          </div>
+          ${ctSwitch(on, `data-action="toggle-skill" data-skill="${escapeHtml(s.id)}" aria-label="启用技能 ${escapeHtml(s.id)}"`)}
+        </div>
+        ${open ? `<div class="ct-skill-detail">${escapeHtml(s.detail)}</div>` : ""}
+      </div>`;
+    }).join("");
+    const custom = rt.promptMode === "custom";
     return `<div class="ct-detail-head">
         <div class="ct-detail-avatar" style="background:${a.color}" aria-hidden="true">${escapeHtml(a.short)}</div>
         <div class="ct-detail-titles">
           <h2 data-od-id="ct-detail-name">${escapeHtml(a.name)}</h2>
-          <p>${escapeHtml(a.role || "")} · ${escapeHtml(a.title || "")}</p>
+          <p>${escapeHtml(a.role || "")}</p>
+          <div class="ct-detail-meta">
+            <span class="ct-meta-chip">${escapeHtml(a.defaultCli)}</span>
+            <span class="ct-meta-chip">${escapeHtml(a.model)}</span>
+            <span class="ct-meta-chip">Thinking ${escapeHtml(THINKING_LABEL[a.thinking] || a.thinking)}</span>
+            <span class="ct-meta-chip">${clis.length} Harness</span>
+          </div>
         </div>
         <div class="ct-detail-actions">
+          <button type="button" class="ct-btn ct-btn-ghost" data-action="reset-agent" data-od-id="ct-reset-agent">恢复默认</button>
           <button type="button" class="ct-btn ct-btn-ghost" data-action="open-agent-chat" data-od-id="ct-open-chat">打开对话</button>
         </div>
       </div>
-      <div class="ct-section">
-        <h3>配置 Harness</h3>
-        <p class="ct-help">勾选该 Agent 可调用的 CLI。保存后会同步到消息列表里的 harness 行；同一 Agent 可并行多个 harness。</p>
-        <div class="ct-cli-grid" data-od-id="ct-cli-grid">${chips}</div>
-      </div>
-      <div class="ct-section">
-        <h3>资料</h3>
-        <div class="ct-field-row"><label>名称</label><input type="text" id="ct-agent-name" value="${escapeHtml(a.name)}" data-od-id="ct-agent-name" /></div>
-        <div class="ct-field-row"><label>角色</label><input type="text" id="ct-agent-role" value="${escapeHtml(a.role || "")}" data-od-id="ct-agent-role" /></div>
-        <div class="ct-field-row"><label>头衔</label><input type="text" id="ct-agent-title" value="${escapeHtml(a.title || "")}" data-od-id="ct-agent-title" /></div>
-        <div class="ct-form-actions">
-          <button type="button" class="ct-btn ct-btn-primary" data-action="save-agent" data-od-id="ct-save-agent">保存</button>
+      <div class="ct-card">
+        <div class="ct-card-head"><h3>个人资料</h3></div>
+        <div class="ct-card-body">
+          <div class="ct-profile-row">
+            <button type="button" class="ct-avatar-edit" style="background:${a.color}" data-action="cycle-avatar" data-od-id="ct-avatar-edit" aria-label="更换头像颜色" title="点击更换头像颜色">${escapeHtml(a.short)}<span class="ct-avatar-edit-hint" aria-hidden="true">换</span></button>
+            <div class="ct-profile-fields">
+              <div class="ct-field-row"><label>名称</label><input class="ct-input" type="text" id="ct-agent-name" value="${escapeHtml(a.name)}" data-od-id="ct-agent-name" /></div>
+              <div class="ct-field-row"><label>角色</label><input class="ct-input" type="text" id="ct-agent-role" value="${escapeHtml(a.role || "")}" placeholder="一句话说清他做什么" data-od-id="ct-agent-role" /></div>
+            </div>
+          </div>
+          <div class="ct-form-actions">
+            <button type="button" class="ct-btn ct-btn-primary" data-action="save-agent" data-od-id="ct-save-agent">保存</button>
+          </div>
         </div>
+      </div>
+      <div class="ct-card">
+        <div class="ct-card-head"><h3>模型与推理</h3><p>不单独配置的 Harness 会继承这里的默认值；可选模型来自设置 · 模型授权。</p></div>
+        <div class="ct-rows">
+          ${ctRow("默认模型", "新会话的起始模型", modelSelect(a.model, `data-action="set-model"`))}
+          ${ctRow("Thinking Level", "推理预算，越高越慢", thinkSeg(a.thinking, `data-action="set-thinking"`))}
+        </div>
+      </div>
+      <div class="ct-card">
+        <div class="ct-card-head">
+          <h3>System Prompt</h3>
+          <div class="ct-seg ct-seg-sm">
+            <button type="button" class="ct-seg-btn ${custom ? "" : "is-on"}" data-action="set-prompt-mode" data-value="default">默认</button>
+            <button type="button" class="ct-seg-btn ${custom ? "is-on" : ""}" data-action="set-prompt-mode" data-value="custom">自定义</button>
+          </div>
+        </div>
+        <div class="ct-card-body">
+          <textarea id="ct-agent-prompt" class="ct-prompt" rows="5" spellcheck="false" data-action="set-prompt" data-od-id="ct-agent-prompt" ${custom ? "" : "readonly"}>${escapeHtml(a.systemPrompt || "")}</textarea>
+          <div class="ct-prompt-foot">
+            <span>${(a.systemPrompt || "").length} 字符${custom ? "" : " · 使用平台默认，切到自定义可编辑"}</span>
+          </div>
+        </div>
+      </div>
+      <div class="ct-card">
+        <div class="ct-card-head"><h3>配置 Harness</h3><p>勾选可调用的 CLI，并按需为每个 CLI 单独指定模型与 Thinking Level。</p></div>
+        <div class="ct-hn-list" data-od-id="ct-cli-grid">${harnessRows}</div>
+      </div>
+      <div class="ct-card">
+        <div class="ct-card-head"><h3>权限</h3><p>参考 Claude Code / Codex 的 sub-agent 权限模型：先选模式，再按需收紧单项。</p></div>
+        <div class="ct-rows">
+          ${ctRow("权限模式", "控制每步操作是否需要确认", ctSelect(PERM_MODE, rt.permMode, `data-action="set-rt-sel" data-key="permMode"`))}
+          ${ctRow("文件访问", "", ctSelect(WRITE_SCOPE, rt.writeScope, `data-action="set-rt-sel" data-key="writeScope"`))}
+          ${ctRow("命令执行", "", ctSelect(EXEC_APPROVAL, rt.execApproval, `data-action="set-rt-sel" data-key="execApproval"`))}
+          ${ctRow("网络访问", "允许联网拉取依赖与文档", ctSwitch(rt.network, `data-action="toggle-rt" data-key="network"`))}
+          ${ctRow("Git push", "关闭时只能提交到本地分支", ctSwitch(rt.gitPush, `data-action="toggle-rt" data-key="gitPush"`))}
+        </div>
+      </div>
+      <div class="ct-card">
+        <div class="ct-card-head"><h3>技能</h3><p>启用后它会在合适的任务里自动调用；点行展开看详情。</p></div>
+        <div class="ct-skill-list" data-od-id="ct-skill-grid">${skillRows}</div>
       </div>`;
   }
   function renderTeamDetail(t) {
@@ -5722,65 +6983,45 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
       return `<span class="ct-member"><span class="ct-member-av" style="background:${a.color}">${escapeHtml(a.short)}</span>${escapeHtml(a.name)} · ${escapeHtml(m.role || "成员")}</span>`;
     }).join("") || `<span style="font-size:12px;color:var(--muted)">暂无成员</span>`;
     const wf = t.workflow || [];
-    let graphHtml;
-    if (!wf.length) {
-      graphHtml = `<div class="ct-wf-canvas" data-od-id="ct-wf-canvas">
-        <div class="ct-wf-node-wrap">
-          <div class="ct-wf-node is-trigger" data-od-id="ct-wf-trigger">
-            <span class="ct-wf-port out" aria-hidden="true"></span>
-            <div class="ct-wf-node-head">
-              <span class="ct-wf-node-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
-              <span class="ct-wf-node-type">触发</span>
-            </div>
-            <div class="ct-wf-node-body">
-              <div class="ct-wf-node-title">用户发送任务</div>
-              <div class="ct-wf-node-meta">消息列表入口</div>
-            </div>
+    const triggerNode = `<div class="ct-wf-node-wrap">
+        <div class="ct-wf-node is-trigger" data-od-id="ct-wf-trigger">
+          <span class="ct-wf-port out" aria-hidden="true"></span>
+          <div class="ct-wf-node-head">
+            <span class="ct-wf-node-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
+            <span class="ct-wf-node-type">触发</span>
+          </div>
+          <div class="ct-wf-node-body">
+            <div class="ct-wf-node-title">用户发送任务</div>
+            <div class="ct-wf-node-meta">${wf.length ? "顺序启动 · " + wf.length + " 步" : "拖入 Agent 开始"}</div>
           </div>
         </div>
-        <div class="ct-wf-connector" aria-hidden="true"></div>
-        <div class="ct-wf-empty">尚未配置步骤 · 在下方追加</div>
       </div>`;
-    } else {
-      const triggerNode = `<div class="ct-wf-node-wrap">
-          <div class="ct-wf-node is-trigger" data-od-id="ct-wf-trigger">
-            <span class="ct-wf-port out" aria-hidden="true"></span>
-            <div class="ct-wf-node-head">
-              <span class="ct-wf-node-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
-              <span class="ct-wf-node-type">触发</span>
-            </div>
-            <div class="ct-wf-node-body">
-              <div class="ct-wf-node-title">用户发送任务</div>
-              <div class="ct-wf-node-meta">顺序启动 · ${wf.length} 步</div>
-            </div>
+    const stepNodes = wf.map((s, i) => {
+      const a = agentOf(s.agentId);
+      return `<div class="ct-wf-connector" aria-hidden="true"></div>
+      <div class="ct-wf-node-wrap" data-wf-slot="${i}">
+        <div class="ct-wf-node" draggable="true" data-wf-index="${i}" data-od-id="ct-step-${i}" title="${escapeHtml(a.name + " · " + (s.harness || "—"))} · 拖动可调序">
+          <span class="ct-wf-port in" aria-hidden="true"></span>
+          <span class="ct-wf-port out" aria-hidden="true"></span>
+          <button type="button" class="ct-wf-node-del" data-action="del-step" data-wf-index="${i}" aria-label="删除该步骤" title="删除">×</button>
+          <div class="ct-wf-node-head">
+            <span class="ct-wf-node-icon" style="background:${a.color}" aria-hidden="true">${escapeHtml(a.short || a.name.slice(0, 1))}</span>
+            <span class="ct-wf-node-type">${escapeHtml(a.name)}</span>
           </div>
-        </div>`;
-      const stepNodes = wf.map((s, i) => {
-        const a = agentOf(s.agentId);
-        return `<div class="ct-wf-connector" aria-hidden="true"></div>
-        <div class="ct-wf-node-wrap">
-          <div class="ct-wf-node" data-od-id="ct-step-${i}" title="${escapeHtml((s.action || "步骤") + " · " + a.name + " · " + (s.harness || "—"))}">
-            <span class="ct-wf-port in" aria-hidden="true"></span>
-            <span class="ct-wf-port out" aria-hidden="true"></span>
-            <div class="ct-wf-node-head">
-              <span class="ct-wf-node-icon" style="background:${a.color}" aria-hidden="true">${escapeHtml(a.short || a.name.slice(0, 1))}</span>
-              <span class="ct-wf-node-type">${escapeHtml(a.name)}</span>
-            </div>
-            <div class="ct-wf-node-body">
-              <div class="ct-wf-node-title">${escapeHtml(s.action || "步骤 " + (i + 1))}</div>
-              <div class="ct-wf-node-meta">${escapeHtml(s.role || a.role || "Agent 步骤")}</div>
-              <span class="ct-wf-node-cli">${escapeHtml(s.harness || "—")}</span>
-            </div>
+          <div class="ct-wf-node-body">
+            <div class="ct-wf-node-title">${escapeHtml(s.action || a.role || "执行任务")}</div>
+            <span class="ct-wf-node-cli" data-action="cycle-harness" data-wf-index="${i}" role="button" tabindex="0" title="点击切换该步 harness">${escapeHtml(s.harness || "—")}</span>
           </div>
-        </div>`;
-      }).join("");
-      graphHtml = `<div class="ct-wf-canvas" data-od-id="ct-wf-canvas">${triggerNode}${stepNodes}</div>`;
-    }
-    const agentOpts = Object.keys(agents).map((k) => {
-      const a = agents[k];
-      return `<option value="${a.id}">${escapeHtml(a.name)}</option>`;
+        </div>
+      </div>`;
     }).join("");
-    const harnessOpts = HARNESS_CATALOG.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+    const tailZone = `<div class="ct-wf-connector" aria-hidden="true"></div>
+      <div class="ct-wf-drop" data-wf-slot="${wf.length}" data-od-id="ct-wf-drop">拖入此处</div>`;
+    const graphHtml = `<div class="ct-wf-canvas" data-od-id="ct-wf-canvas">${triggerNode}${stepNodes}${tailZone}</div>`;
+    const palette = Object.keys(agents).map((k) => {
+      const a = agents[k];
+      return `<div class="ct-wf-chip" role="button" tabindex="0" draggable="true" data-wf-agent="${a.id}" data-od-id="ct-wf-chip-${a.id}" title="拖入画布插入步骤，或点击追加到末尾"><span class="ct-wf-chip-av" style="background:${a.color}">${escapeHtml(a.short)}</span>${escapeHtml(a.name)}</div>`;
+    }).join("");
     return `<div class="ct-detail-head">
         <div class="ct-detail-avatar is-team" aria-hidden="true">${escapeHtml(t.short || t.name.slice(0, 2))}</div>
         <div class="ct-detail-titles">
@@ -5793,26 +7034,95 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
       </div>
       <div class="ct-section">
         <h3>成员</h3>
-        <p class="ct-help">小队成员会参与下方工作流步骤。入口会固定出现在左侧消息列表。</p>
         <div class="ct-members" data-od-id="ct-members">${members}</div>
       </div>
       <div class="ct-section">
         <h3>工作流</h3>
-        <p class="ct-help">n8n 式节点图：用户在消息列表点进小队并发送任务后，按节点顺序启动各步 harness。</p>
+        <div class="ct-wf-palette" data-od-id="ct-wf-palette">${palette}</div>
         <div class="ct-workflow" data-od-id="ct-workflow">${graphHtml}</div>
-      </div>
-      <div class="ct-section">
-        <h3>追加步骤</h3>
-        <div class="ct-field-row"><label>Agent</label><select id="ct-step-agent" data-od-id="ct-step-agent">${agentOpts}</select></div>
-        <div class="ct-field-row"><label>动作</label><input type="text" id="ct-step-action" placeholder="例如：风险评审" data-od-id="ct-step-action" /></div>
-        <div class="ct-field-row"><label>Harness</label><select id="ct-step-harness" data-od-id="ct-step-harness">${harnessOpts}</select></div>
-        <div class="ct-form-actions">
-          <button type="button" class="ct-btn ct-btn-ghost" data-action="add-step" data-od-id="ct-add-step">添加步骤</button>
-          <button type="button" class="ct-btn ct-btn-primary" data-action="save-team-meta" data-od-id="ct-save-team">保存小队信息</button>
-        </div>
-        <div class="ct-field-row" style="margin-top:14px"><label>名称</label><input type="text" id="ct-team-name" value="${escapeHtml(t.name)}" data-od-id="ct-team-name" /></div>
-        <div class="ct-field-row"><label>说明</label><textarea id="ct-team-desc" data-od-id="ct-team-desc">${escapeHtml(t.description || "")}</textarea></div>
       </div>`;
+  }
+  function addWorkflowStep(t, agentId, slot) {
+    const a = agentOf(agentId);
+    const cli = (a.configuredClis && a.configuredClis[0]) || HARNESS_CATALOG[0];
+    t.workflow = t.workflow || [];
+    t.workflow.splice(slot, 0, { agentId: agentId, action: a.role || "执行任务", harness: cli });
+    t.members = t.members || [];
+    if (!t.members.find((m) => m.agentId === agentId)) t.members.push({ agentId: agentId, role: "成员" });
+    ensureTeamConv(t.id);
+    renderContacts();
+    renderList();
+  }
+  function bindWorkflowDnd(root) {
+    const canvas = root.querySelector(".ct-wf-canvas");
+    if (!canvas) return;
+    let drag = null;
+    root.querySelectorAll("[data-wf-agent]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        if (!contactsSel || contactsSel.type !== "team") return;
+        const t = teamOf(contactsSel.id);
+        if (!t) return;
+        addWorkflowStep(t, chip.getAttribute("data-wf-agent"), (t.workflow || []).length);
+      });
+      chip.addEventListener("dragstart", (e) => {
+        drag = { type: "add", agentId: chip.getAttribute("data-wf-agent") };
+        e.dataTransfer.effectAllowed = "copy";
+        e.dataTransfer.setData("text/plain", "add");
+      });
+      chip.addEventListener("dragend", () => { drag = null; clearZones(); });
+    });
+    canvas.querySelectorAll("[data-wf-index]").forEach((node) => {
+      if (node.tagName !== "DIV") return;
+      node.addEventListener("dragstart", (e) => {
+        drag = { type: "move", from: parseInt(node.getAttribute("data-wf-index"), 10) };
+        node.classList.add("is-dragging");
+        e.dataTransfer.effectAllowed = "move";
+        e.dataTransfer.setData("text/plain", "move");
+      });
+      node.addEventListener("dragend", () => {
+        node.classList.remove("is-dragging");
+        drag = null;
+        clearZones();
+      });
+    });
+    function clearZones() {
+      canvas.querySelectorAll(".is-drop-target").forEach((el) => el.classList.remove("is-drop-target"));
+    }
+    const zones = canvas.querySelectorAll("[data-wf-slot]");
+    zones.forEach((zone) => {
+      zone.addEventListener("dragover", (e) => {
+        if (!drag) return;
+        e.preventDefault();
+        clearZones();
+        zone.classList.add("is-drop-target");
+      });
+      zone.addEventListener("dragleave", () => zone.classList.remove("is-drop-target"));
+      zone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        clearZones();
+        if (!drag || !contactsSel || contactsSel.type !== "team") return;
+        const t = teamOf(contactsSel.id);
+        if (!t) return;
+        t.workflow = t.workflow || [];
+        let slot = parseInt(zone.getAttribute("data-wf-slot"), 10);
+        if (drag.type === "add") {
+          addWorkflowStep(t, drag.agentId, slot);
+          drag = null;
+          return;
+        }
+        {
+          const step = t.workflow[drag.from];
+          if (!step) return;
+          t.workflow.splice(drag.from, 1);
+          if (drag.from < slot) slot -= 1;
+          t.workflow.splice(slot, 0, step);
+        }
+        drag = null;
+        ensureTeamConv(t.id);
+        renderContacts();
+        renderList();
+      });
+    });
   }
   function renderContactsForm() {
     if (!elCtForm || !contactsForm) return;
@@ -5866,8 +7176,14 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
         const cli = btn.getAttribute("data-cli");
         a.configuredClis = a.configuredClis || [];
         const i = a.configuredClis.indexOf(cli);
-        if (i >= 0) a.configuredClis.splice(i, 1);
-        else a.configuredClis.push(cli);
+        if (i >= 0) {
+          a.configuredClis.splice(i, 1);
+        } else {
+          a.configuredClis.push(cli);
+          a.harnessCfg = a.harnessCfg || {};
+          a.harnessCfg[cli] = a.harnessCfg[cli] || { model: a.model, thinking: a.thinking };
+        }
+        if (a.configuredClis.indexOf(a.defaultCli) < 0) a.defaultCli = a.configuredClis[0] || HARNESS_CATALOG[0];
         syncAgentHarnesses(a.id);
         renderContacts();
         renderList();
@@ -5882,6 +7198,163 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
         else arr.push(cli);
         elCtForm._formClis = arr;
         btn.classList.toggle("is-on", arr.indexOf(cli) >= 0);
+      });
+    });
+    root.querySelectorAll("[data-action='toggle-skill']").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!contactsSel || contactsSel.type !== "agent") return;
+        const a = agents[contactsSel.id];
+        if (!a) return;
+        const sk = btn.getAttribute("data-skill");
+        a.skills = a.skills || [];
+        const i = a.skills.indexOf(sk);
+        if (i >= 0) a.skills.splice(i, 1);
+        else a.skills.push(sk);
+        renderContacts();
+      });
+    });
+    root.querySelectorAll("[data-action='expand-skill']").forEach((el) => {
+      el.addEventListener("click", () => {
+        const sk = el.getAttribute("data-skill");
+        ctSkillOpen = ctSkillOpen === sk ? null : sk;
+        renderContacts();
+      });
+    });
+    function curAgent() {
+      return contactsSel && contactsSel.type === "agent" ? agents[contactsSel.id] : null;
+    }
+    root.querySelectorAll("[data-action='set-thinking']").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const a = curAgent();
+        if (!a) return;
+        a.thinking = btn.getAttribute("data-value");
+        renderContacts();
+      });
+    });
+    root.querySelectorAll("[data-action='set-cli-thinking']").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const a = curAgent();
+        if (!a) return;
+        const cli = btn.getAttribute("data-cli");
+        a.harnessCfg[cli] = a.harnessCfg[cli] || {};
+        a.harnessCfg[cli].thinking = btn.getAttribute("data-value");
+        btn.parentNode.querySelectorAll(".ct-seg-btn").forEach((b) => b.classList.remove("is-on"));
+        btn.classList.add("is-on");
+      });
+    });
+    root.querySelectorAll("[data-action='set-cli-model']").forEach((sel) => {
+      sel.addEventListener("change", () => {
+        const a = curAgent();
+        if (!a) return;
+        const cli = sel.getAttribute("data-cli");
+        a.harnessCfg[cli] = a.harnessCfg[cli] || {};
+        a.harnessCfg[cli].model = sel.value;
+      });
+    });
+    root.querySelectorAll("[data-action='set-default-cli']").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const a = curAgent();
+        if (!a) return;
+        a.defaultCli = btn.getAttribute("data-cli");
+        renderContacts();
+      });
+    });
+    root.querySelectorAll("[data-action='toggle-rt']").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const a = curAgent();
+        if (!a) return;
+        const k = btn.getAttribute("data-key");
+        a.rt[k] = !a.rt[k];
+        btn.classList.toggle("is-on", a.rt[k]);
+        btn.setAttribute("aria-checked", String(a.rt[k]));
+      });
+    });
+    root.querySelectorAll("[data-action='set-rt']").forEach((inp) => {
+      inp.addEventListener("change", () => {
+        const a = curAgent();
+        if (!a) return;
+        const v = parseInt(inp.value, 10);
+        if (!isNaN(v)) a.rt[inp.getAttribute("data-key")] = v;
+      });
+    });
+    root.querySelectorAll("[data-action='set-rt-sel']").forEach((sel) => {
+      sel.addEventListener("change", () => {
+        const a = curAgent();
+        if (a) a.rt[sel.getAttribute("data-key")] = sel.value;
+      });
+    });
+    root.querySelectorAll("[data-action='set-prompt-mode']").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const a = curAgent();
+        if (!a) return;
+        a.rt.promptMode = btn.getAttribute("data-value");
+        renderContacts();
+      });
+    });
+    const resetBtn = root.querySelector("[data-action='reset-agent']");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        const a = curAgent();
+        if (!a) return;
+        a.rt = { promptMode: "default", permMode: "acceptEdits", writeScope: "workspace", execApproval: "allowlist", network: true, gitPush: false };
+        (a.configuredClis || []).forEach((cli) => { a.harnessCfg[cli] = { model: a.model, thinking: a.thinking }; });
+        renderContacts();
+      });
+    }
+    const modelSel = root.querySelector("[data-action='set-model']");
+    if (modelSel) {
+      modelSel.addEventListener("change", () => {
+        if (!contactsSel || contactsSel.type !== "agent") return;
+        const a = agents[contactsSel.id];
+        if (a) a.model = modelSel.value;
+      });
+    }
+    const promptEl = root.querySelector("[data-action='set-prompt']");
+    if (promptEl) {
+      promptEl.addEventListener("input", () => {
+        if (!contactsSel || contactsSel.type !== "agent") return;
+        const a = agents[contactsSel.id];
+        if (a) a.systemPrompt = promptEl.value;
+      });
+    }
+    const cycleAv = root.querySelector("[data-action='cycle-avatar']");
+    if (cycleAv) {
+      cycleAv.addEventListener("click", () => {
+        if (!contactsSel || contactsSel.type !== "agent") return;
+        const a = agents[contactsSel.id];
+        if (!a) return;
+        const i = AGENT_COLORS.indexOf(a.color);
+        a.color = AGENT_COLORS[(i + 1) % AGENT_COLORS.length];
+        renderContacts();
+        renderList();
+        renderMessages();
+      });
+    }
+    root.querySelectorAll("[data-action='cycle-harness']").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!contactsSel || contactsSel.type !== "team") return;
+        const t = teamOf(contactsSel.id);
+        if (!t || !t.workflow) return;
+        const step = t.workflow[parseInt(el.getAttribute("data-wf-index"), 10)];
+        if (!step) return;
+        const a = agentOf(step.agentId);
+        const pool = (a.configuredClis && a.configuredClis.length) ? a.configuredClis : HARNESS_CATALOG;
+        const i = pool.indexOf(step.harness);
+        step.harness = pool[(i + 1) % pool.length];
+        renderContacts();
+      });
+    });
+    bindWorkflowDnd(root);
+    root.querySelectorAll("[data-action='del-step']").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!contactsSel || contactsSel.type !== "team") return;
+        const t = teamOf(contactsSel.id);
+        if (!t || !t.workflow) return;
+        t.workflow.splice(parseInt(btn.getAttribute("data-wf-index"), 10), 1);
+        renderContacts();
+        renderList();
       });
     });
     const openChat = root.querySelector("[data-action='open-agent-chat']");
@@ -5910,11 +7383,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
         if (!a) return;
         const name = (document.getElementById("ct-agent-name") || {}).value || a.name;
         const role = (document.getElementById("ct-agent-role") || {}).value || "";
-        const title = (document.getElementById("ct-agent-title") || {}).value || "";
         a.name = name.trim() || a.name;
         a.short = a.name.slice(0, 2);
         a.role = role.trim();
-        a.title = title.trim();
+        a.title = "";
         syncAgentHarnesses(a.id);
         renderContacts();
         renderList();
@@ -6013,7 +7485,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
           id: id,
           name: name,
           short: name.slice(0, 2),
-          color: "#1677ff",
+          color: "#3370ff",
           description: desc || "多 Agent 协作小队",
           members: members,
           workflow: workflow,
